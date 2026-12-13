@@ -1,0 +1,36 @@
+# LaTeX, MiKTeX e Latexmk
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+*.synctex.gz(busy)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.xdv
+*.dvi
+
+# PDFs compilados dos manuscritos atuais na raiz
+/k-mst_3rd_minor_revision.pdf
+/k-mst_3rd_minor_revision_clean.pdf
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.tmp
+*.temp
+
+# Configurações locais do VS Code
+.vscode/
+*.code-workspace
