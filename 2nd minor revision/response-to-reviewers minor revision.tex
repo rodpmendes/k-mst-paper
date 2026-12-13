@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{fullpage}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{hidelinks}
+
+\newcounter{reviewer}
+\newcounter{point}[reviewer]
+\newcounter{suggestion}[reviewer]
+\renewcommand{\thereviewer}{\arabic{reviewer}}
+\renewcommand{\thepoint}{R\thereviewer.\arabic{point}}
+\renewcommand{\thesuggestion}{R\thereviewer.S\arabic{suggestion}}
+
+\newcommand{\reviewersection}{
+    \stepcounter{reviewer}
+    \bigskip
+    \hrule
+    \section*{Reviewer \thereviewer}
+}
+
+\newenvironment{point}
+{
+    \refstepcounter{point}
+    \bigskip
+    \noindent
+    \textbf{Comment~\thepoint.}~\itshape
+}
+{
+    \par
+}
+
+\newenvironment{suggestion}
+{
+    \refstepcounter{suggestion}
+    \bigskip
+    \noindent
+    \textbf{Suggestion~\thesuggestion.}~\itshape
+}
+{
+    \par
+}
+
+\newenvironment{reply}
+{
+    \medskip
+    \noindent
+    \textbf{\textcolor{blue}{Response:}}~
+    \color{blue}
+}
+{
+    \par
+    \medskip
+    \color{black}
+}
+
+\newenvironment{editorcomment}
+{
+    \bigskip
+    \noindent
+    \textbf{Associate Editor Comment.}~\itshape
+}
+{
+    \par
+}
+
+\newenvironment{editorreply}
+{
+    \medskip
+    \noindent
+    \textbf{\textcolor{blue}{Response:}}~
+    \color{blue}
+}
+{
+    \par
+    \medskip
+    \color{black}
+}
+
+\title{Response to Reviewers}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\vspace{-1cm}
+
+\noindent
+\textbf{Manuscript Number:} TPAMI-2026-01-0103.R1\\
+\textbf{Manuscript Title:} Shape operator based minimum spanning tree clustering for nonlinear data\\
+\textbf{Journal:} IEEE Transactions on Pattern Analysis and Machine Intelligence\\
+\textbf{Manuscript Type:} Regular\\
+\textbf{Revision:} Minor revision\\
+
+\vspace{0.5cm}
+\noindent
+Dear Editor-in-Chief, Associate Editor, and Reviewers,
+
+\noindent
+We thank the Editor-in-Chief, the Associate Editor, and both Reviewers for their careful reassessment of our manuscript and for the opportunity to submit a minor revision. We are grateful that Reviewer~1 considers the previous concerns addressed and recommends acceptance. We also appreciate Reviewer~2's positive assessment of the improved method specification, shared-input protocol, and statistical analyses, as well as the remaining comments that help us qualify the interpretation and scope of the contribution.
+
+In this minor revision, we have clarified the eigenbasis and dimensional-parity dependence of the local descriptor, distinguished across-dataset statistical significance from run-to-run variability, reported a controlled PCA-seed diagnostic for the mfeat-karhunen discrepancy, identified the quantity displayed in Fig.~2 (now Fig.~1), qualified the computational-efficiency claims, and clarified the role and limitation of the WCSS/CH cluster-extraction step. The additional validation suggestions and remaining limitations are addressed in the point-by-point responses below.
+
+Our point-by-point responses follow. Blue text is used for the responses in this document only. The main manuscript is provided as a clean version without colored or highlighted text; any annotated manuscript is supplied separately under the appropriate file designation.
+
+\vspace{0.5cm}
+\noindent
+Sincerely,\\
+The Authors
+
+\section*{Associate Editor Comment}
+
+\begin{editorcomment}
+Based on two qualified reviews, this paper should be revised accordingly.
+\end{editorcomment}
+
+\begin{editorreply}
+We thank the Associate Editor for overseeing the review process and for the opportunity to submit a minor revision. We have addressed the remaining technical and reporting issues raised by Reviewer~2 while retaining the clarifications and experimental evidence from the previous revision. We have prepared a separate clean, unmarked version of the main manuscript.
+In response to the concern regarding manuscript length, we made focused reductions while preserving the information needed to understand the method and evaluate the experiments:
+\begin{itemize}
+    \item We removed the standalone differential-geometry background section and retained the concepts needed to understand the method in its description.
+    \item We condensed the graph- and MST-related background in the Introduction, preserving its key concepts, motivations, limitations, and citations while removing repetition.
+    \item We condensed Algorithm~2 by removing an empty numbered state and shortening the connectivity-backbone, curvature-reweighting, cut-selection, and final-partition instructions while preserving the procedure and its equations.
+    \item We combined dataset characteristics ($n$, $d$, and $c$) with clustering results in each experiment's results table, replacing separate metadata and results tables.
+    \item We updated the manuscript roadmap to reflect the reduced section structure.
+    \item We condensed the method exposition and conclusion, removing repeated descriptions of the first- and second-form surrogates and combining the limitations and future-work discussion while retaining the implementation details and qualifications raised by the reviewers.
+    \item We condensed the authors' biographies while retaining their key academic credentials and research interests.
+\end{itemize}
+With the tracked deletions suppressed, the current manuscript compiles to 12 pages.
+\end{editorreply}
+
+\reviewersection
+
+\begin{point}
+The authors have addressed my concerns and I recommend accepting it.
+\end{point}
+
+\begin{reply}
+We sincerely thank the reviewer for the careful assessment of both versions of the manuscript and for recommending acceptance. The reviewer's earlier comments were valuable in improving the graph-construction description, numerical specification, preprocessing protocol, and presentation of the cluster-extraction procedure.
+\end{reply}
+
+\reviewersection
+
+\subsection*{Overall Assessment}
+
+\begin{quote}
+\itshape
+The revision has addressed most of my earlier concerns about method specification and reporting. The construction of the local descriptor, shared preprocessing, cluster extraction and complexity are now clearer, and the added statistical tests strengthen the empirical comparison. Some validation suggestions remain open, but I consider the paper suitable for minor revision with the clarifications below.
+\end{quote}
+
+\begin{reply}
+We thank the reviewer for recognizing the improvements made in the previous revision and for the constructive remaining comments. We agree that the contribution should be positioned as a practical graph-reweighting method based on a curvature-inspired local surrogate, with explicit qualifications rather than a claim that the descriptor is an intrinsic differential-geometric invariant. We address each remaining comment and the two additional suggestions below.
+\end{reply}
+
+\subsection*{Remaining Comments}
+
+\begin{point}
+The surrogate interpretation is now clearer. For Eqs.~(5)--(10) and (12), please discuss dependence on the chosen eigenbasis when covariance eigenvalues repeat, and the reversal of determinant-magnitude ordering between odd and even working dimensions for nonconstant normalized scores. These properties should qualify the geometric interpretation.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for identifying these important qualifications. We added the eigenbasis-dependence example and dimensional-parity qualification in Section~II, subsection \emph{Local curvature estimation via the shape operator}, specifically its subsubsection \emph{Shape operator, mean and Gaussian curvatures}. We also revised the descriptor interpretation and edge-weighting rationale in Section~II, subsection \emph{A curvature-aware MST-based clustering algorithm}, including the \emph{Building the curvature-aware $k$-graph} discussion. The corresponding summary and contribution wording were revised in the Abstract and Introduction. These passages present the score as a representation-dependent reweighting signal, not as an intrinsic curvature invariant or a universal boundary indicator.
+\end{reply}
+
+\begin{point}
+The new tests address significance across datasets, but do not assess k-MST's variability under changes in seeds or sampling, as suggested previously. Please distinguish these two questions and acknowledge the remaining stability limitation.
+\end{point}
+
+\begin{reply}
+To address this concern, we added a new subsubsection, \emph{Sensitivity to $k$ and Repeated Subsampling}, to Section~III (Computational Experiments and Results). It reports a $k$ sweep across all 35 datasets and repeated unstratified subsampling with 30 predefined seeds for satimage and pendigits (50\% of rows) and letter (25\%); the observed effects were dataset dependent.
+
+The subsection distinguishes sensitivity to $k$ from sample-composition variability and clarifies that subsampling measures variability in external scores, not agreement between cluster assignments. We also clarify that both MST pipelines are deterministic conditional on a fixed realized representation (including any internal PCA projection), fixed $k$, and fixed target number of clusters. If the projection is recomputed using randomized SVD, run-to-run variation can enter through this preprocessing step; the high-dimensional $k$-sensitivity sweep holds the PCA realization fixed while varying $k$. We revised the conclusion to acknowledge the remaining stability limitation; neither these analyses nor the 100 k-means initializations establish k-MST robustness to all preprocessing seeds or data perturbations.
+\end{reply}
+
+\begin{point}
+The k-MST ARI for mfeat-karhunen is 0.6088 in Table~II and 0.6641 in Table~VI. Please explain any preprocessing, implementation or randomness differences that account for these values.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for identifying this discrepancy. In the original experiments, datasets with more than 50 features underwent PCA to 25 components solely for curvature estimation, without a fixed \texttt{random\_state}; the original random states were not recorded. When scikit-learn's automatic solver selected randomized SVD, separate runs could therefore produce different projections and k-MST scores. To examine this source of variability, we varied only the PCA random seed in a controlled 30-run diagnostic for mfeat-karhunen. The resulting ARIs ranged from 0.6399 to 0.7701; this range includes the second-experiment value (0.6641; previously Table~VI, now Table~III) but not the first-experiment value (0.6088; previously Table~II, now Table~I). Thus, stochastic PCA is a plausible source of run-to-run variation, but the diagnostic does not identify the exact PCA realizations behind the reported values or reproduce 0.6088. We revised Section~III (Computational Experiments and Results) to explain the stochastic PCA mechanism in the high-dimensional path and to clarify that the $k$-sensitivity sweep holds the PCA realization fixed with \texttt{random\_state=42} while varying $k$.
+\end{reply}
+
+\begin{point}
+The panels in Fig.~2 are titled ``Heatmap of mean curvatures,'' while clustering uses the determinant-based score. Please identify the quantity actually plotted and align the labels and explanation.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for noting the mismatch. We agree that the previous
+panel titles did not identify the plotted quantity consistently with the
+text. We regenerated the four synthetic panels (now Fig.~1, in the
+subsection \emph{A curvature-aware MST-based clustering algorithm}) with the
+same estimator, standardization, and neighborhood size used by k-MST. They
+now display the normalized determinant-based score $\widetilde{K}_i$, that
+is, the dataset-wise min--max normalization of $K_i=\det(\mathcal{S}_i)$ used
+for edge reweighting. The color bar and caption identify this quantity and
+state that the figure shows descriptor values rather than clustering
+assignments. The surrounding text also explains what the panels show: in two
+dimensions, the score equals the local covariance determinant up to an
+orientation factor between $1/2$ and $1$, so larger values mainly indicate
+sparser neighborhoods and isolated samples.
+\end{reply}
+
+
+\begin{point}
+The corrected complexity analysis is helpful. Since no runtime or memory measurements are reported, please qualify the comparative efficiency claims and keep them consistent with the stated $O(cn^2m)$ extraction cost.
+\end{point}
+
+% Reviewer 2, Comment R2.5: qualify unmeasured runtime and memory claims and state the implemented complexity.
+\begin{reply}
+We agree with the reviewer and have revised the manuscript accordingly. We no
+longer infer empirical runtime or memory superiority from the sparsity of the
+final graph or from the asymptotic analysis. The revised complexity discussion
+now distinguishes the main stages of the actual experimental implementation.
+In particular, construction of the Euclidean connectivity backbone requires
+$O(n^2m)$ time and $O(n^2)$ memory because the current code materializes the
+complete distance graph, whereas the direct greedy cluster-extraction stage
+requires $O(cn^2m)$ time. The curvature-aware candidate graph itself contains
+$O(nk)$ edges, but this sparsity does not imply an end-to-end
+sparse-memory implementation.
+
+We also revised the experimental discussion, limitations, and conclusion to
+remove comparative efficiency claims with spectral clustering or the other
+baselines. Since no runtime or peak-memory measurements were performed, we now
+state explicitly that empirical computational superiority was not evaluated.
+More memory-efficient backbone construction, approximate nearest-neighbor
+search, and optimized cluster-extraction procedures are presented only as
+possible future extensions.
+\end{reply}
+
+\subsection*{Additional Suggestions}
+
+\begin{suggestion}
+A small check of $k$ sensitivity or seed/sampling variability would be helpful. A descriptor visualization on one post-UMAP dataset would also strengthen the interpretation.
+\end{suggestion}
+
+\begin{reply}
+We addressed the sensitivity-related part of this suggestion through the analyses described in Comment~R2.2 and in the new ``Sensitivity to $k$ and Repeated Subsampling'' subsubsection. The manuscript describes the protocols and clarifies that the repeated-subsampling analysis concerns external scores rather than agreement between cluster assignments.
+
+Although Fig.~1 (previously Fig.~2) displays the determinant-based descriptor on four synthetic datasets, including the two-moons sample, it is not a post-UMAP dataset visualization. We did not add the suggested post-UMAP diagnostic in this revision; we agree that it would be useful, but it was not part of the additional validation completed here.
+\end{reply}
+
+
+\begin{suggestion}
+Alternative weighting or mean-versus-determinant comparisons, together with the previously suggested two-moons clustering example, remain useful additions. Providing one concise example would be better.
+\end{suggestion}
+
+\begin{reply}
+We thank the reviewer for this suggestion and agree that these comparisons
+would be informative. Because of the page limit, we did not add the two-moons
+clustering example, alternative weighting rules, or mean-versus-determinant
+comparisons in this revision; as stated in the manuscript, our conclusions are
+restricted to the adopted determinant-based weighting rule. Fig.~1 now
+displays this descriptor on the two-moons sample and on three other synthetic
+datasets, with the plotted quantity identified explicitly. In addition, we
+added to the Limitations paragraph a discussion of the cluster-extraction
+step: the WCSS criterion, implemented through the equivalent CH index, favors
+compact partitions and does not use the edge weights. Consequently, in
+non-convex configurations such as two interleaving moons, the selected cut may
+separate a compact portion of one cluster even when the reweighting penalizes
+the edges joining the clusters. Weight-aware extraction criteria are
+identified as future work. For consistency with this limitation, we also
+revised the description of the cluster-extraction step in Section~II to
+state that the edge weights affect the
+partition only through the topology of the $k$-MST, since the WCSS criterion
+does not use them; sentences suggesting that cuts preferentially remove
+high-weight or boundary edges were removed.
+\end{reply}
+
+\section*{Summary of Main Revisions}
+
+In response to Reviewer~2's remaining comments and to the Associate Editor's request regarding manuscript length, the manuscript has been revised in this round as follows:
+
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Descriptor interpretation (Comment R2.1).} We added the dependence of the local descriptor on the covariance eigenbasis when eigenvalues repeat and the reversal of the determinant-magnitude ordering between odd and even working dimensions. The score is now presented as a representation-dependent reweighting signal, not as an intrinsic curvature invariant or a universal boundary indicator.
+    \item \textbf{Stability versus significance (Comment R2.2 and Suggestion R2.S1).} We added the subsubsection \emph{Sensitivity to $k$ and Repeated Subsampling}, with a $k$ sweep on all 35 datasets and repeated subsampling with 30 seeds for satimage, pendigits, and letter. We distinguished across-dataset significance from run-to-run variability and acknowledged the remaining stability limitation in the conclusion.
+    \item \textbf{mfeat-karhunen discrepancy (Comment R2.3).} We traced the discrepancy to the unseeded PCA used for curvature estimation, reported a controlled 30-seed PCA diagnostic, and stated that the diagnostic does not reproduce the first-experiment value (previously Table~II, now Table~I) because the original random states were not recorded.
+    \item \textbf{Descriptor figure (Comment R2.4).} We regenerated the synthetic descriptor panels (previously Fig.~2, now Fig.~1) with the estimator used by k-MST, identified the plotted quantity, and aligned the color bar, caption, and text.
+    \item \textbf{Computational complexity (Comment R2.5).} We stated the cost of each implemented stage, including the $O(n^2m)$ time and $O(n^2)$ memory of the Euclidean connectivity backbone and the $O(cn^2m)$ greedy extraction, and removed the efficiency claims that were not supported by runtime or memory measurements.
+    \item \textbf{Scope of the evaluation (Suggestions R2.S1 and R2.S2).} We added to the Limitations paragraph the bias of the WCSS/CH extraction step toward compact partitions in non-convex configurations, and revised the description of the extraction step to state that the edge weights affect the partition only through the topology of the $k$-MST. The post-UMAP visualization, the two-moons clustering example, alternative weighting rules, and mean-versus-determinant comparisons were not performed in this revision and are identified as such.
+    \item \textbf{Manuscript length (Associate Editor).} We removed the standalone differential-geometry section, condensed the Introduction, method exposition, Algorithm~2, conclusion, and biographies, and combined the dataset characteristics with the results tables.
+\end{enumerate}
+
+\end{document}

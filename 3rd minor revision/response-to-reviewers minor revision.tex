@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{fullpage}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{hidelinks}
+
+\newcounter{reviewer}
+\newcounter{point}[reviewer]
+\newcounter{suggestion}[reviewer]
+\renewcommand{\thereviewer}{\arabic{reviewer}}
+\renewcommand{\thepoint}{R\thereviewer.\arabic{point}}
+\renewcommand{\thesuggestion}{R\thereviewer.S\arabic{suggestion}}
+
+\newcommand{\reviewersection}{
+    \stepcounter{reviewer}
+    \bigskip
+    \hrule
+    \section*{Reviewer \thereviewer}
+}
+
+\newenvironment{point}
+{
+    \refstepcounter{point}
+    \bigskip
+    \noindent
+    \textbf{Comment~\thepoint.}~\itshape
+}
+{
+    \par
+}
+
+\newenvironment{suggestion}
+{
+    \refstepcounter{suggestion}
+    \bigskip
+    \noindent
+    \textbf{Suggestion~\thesuggestion.}~\itshape
+}
+{
+    \par
+}
+
+\newenvironment{reply}
+{
+    \medskip
+    \noindent
+    \textbf{\textcolor{blue}{Response:}}~
+    \color{blue}
+}
+{
+    \par
+    \medskip
+    \color{black}
+}
+
+\newenvironment{editorcomment}
+{
+    \bigskip
+    \noindent
+    \textbf{Associate Editor Comment.}~\itshape
+}
+{
+    \par
+}
+
+\newenvironment{editorreply}
+{
+    \medskip
+    \noindent
+    \textbf{\textcolor{blue}{Response:}}~
+    \color{blue}
+}
+{
+    \par
+    \medskip
+    \color{black}
+}
+
+\title{Response to Reviewers}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\vspace{-1cm}
+
+\noindent
+\textbf{Manuscript Number:} TPAMI-2026-01-0103.R2\\
+\textbf{Manuscript Title:} Shape operator based minimum spanning tree clustering for nonlinear data\\
+\textbf{Journal:} IEEE Transactions on Pattern Analysis and Machine Intelligence\\
+\textbf{Manuscript Type:} Regular\\
+\textbf{Revision:} Minor revision\\
+
+\vspace{0.5cm}
+\noindent
+Dear Editor-in-Chief, Associate Editor, and Reviewers,
+
+\noindent
+% [TODO: Escrever carta de abertura / agradecimento geral]
+
+\vspace{0.5cm}
+\noindent
+Sincerely,\\
+The Authors
+
+\section*{Associate Editor Comment}
+
+\begin{editorcomment}
+Based on two qualified reviews, this paper should be revised accordingly.
+\end{editorcomment}
+
+\begin{editorreply}
+% [TODO: Resposta ao Associate Editor]
+\end{editorreply}
+
+\reviewersection
+
+\begin{point}
+It should be pointed out that the paper still has the following shortcomings in mechanistic interpretation and experimental support, and is recommended for further improvements:
+\end{point}
+
+\begin{reply}
+% [TODO: Resposta geral ao Reviewer 1]
+\end{reply}
+
+\begin{point}
+The role of curvature in clustering needs clarification. Edge weights affect only the MST topology while WCSS ignores them, and the score is a surrogate descriptor, so how curvature improves clustering remains unverifiable. Please report the changes in the MST edge set and cut positions induced by reweighting, and add ablations replacing $\widetilde{K}_i$ by constant or random weights.
+\end{point}
+
+\begin{reply}
+% [TODO: Resposta R1.2]
+\end{reply}
+
+\begin{point}
+The result on synthetic data is missing. Figs.~1 and 2 show only normalized scores and boundary points and explicitly display no clustering assignments. Please report partitions and indices of k-MST versus the Euclidean MST on Two moons and the other three 2D sets; if WCSS prevents a correct cut on Two moons, this should be reported explicitly.
+\end{point}
+
+\begin{reply}
+% [TODO: Resposta R1.3]
+\end{reply}
+
+\begin{point}
+Several indices in Table~I are identical or nearly identical under the two distances. For AP Colon Prostate the four indices coincide exactly (0.9103, 0.8133, 0.9717, 0.8138), for led7 all differences are at most 0.0002, and several other datasets differ only at the 0.001 level. Please clarify whether the same partition is recovered by both constructions or the score degenerates so that the MST remains unchanged, and report the range of $\widetilde{K}_i$.
+\end{point}
+
+\begin{reply}
+% [TODO: Resposta R1.4]
+\end{reply}
+
+\begin{point}
+Many values in Table~III are identical across algorithms. For GLI, spectral clustering and k-MST give the same four indices (0.1793, 0.1541, 0.0265, 0.1793); for AP Colon Prostate the ARI is 0.9352 for spectral clustering, HDBSCAN, and k-MST; for AP Breast Kidney and AP Colon Kidney, spectral clustering, k-means, and k-MST share the ARI values 0.8470 and 0.8654. Please verify whether these rows correspond to identical partitions and consider how ties affect the effective sample size of the Wilcoxon tests.
+\end{point}
+
+\begin{reply}
+% [TODO: Resposta R1.5]
+\end{reply}
+
+\begin{point}
+The cost of greedy edge removal needs empirical data. This stage costs $O(cn^2m)$, and the manuscript states that no runtime or peak-memory comparison is reported. Please report the total runtime and peak memory of the five methods for each dataset, decomposed into curvature estimation, MST extraction, and cluster extraction.
+\end{point}
+
+\begin{reply}
+% [TODO: Resposta R1.6]
+\end{reply}
+
+\begin{point}
+Equation~(7) is missing. In Section~II-2) on page~3, the relation $\mathrm{II}_i \approx H_i$ is given only in running text after (6), and the number (7) appears without any displayed formula, which appears to be a typesetting omission. Please supply the complete equation at (7) and verify its consistency with the shape-operator definition and subsequent references.
+\end{point}
+
+\begin{reply}
+% [TODO: Resposta R1.7]
+\end{reply}
+
+\begin{point}
+The authors are encouraged to include the recent work about nonlinear data clustering methods, for example ``Fast Spectral Clustering via Pseudo-label-Based Granular-ball Division for Large-scale Data'' (IEEE TKDE, 2026, 38(5): 2807--2817, doi:10.1109/TKDE.2026.3672824).
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this suggestion. We added the refered work to the discussion of computational limitations at the end of Section~III, where it points briefly how PLGB-FSC can reduce the cost of graph-based clustering, and how k-MST can adapt the same strategy. 
+
+\smallskip
+\noindent\textit{``Anchor-based methods such as PLGB-FSC [ref] avoid the full similarity matrix by linking each sample only to a small set of granular-ball centers that summarize groups of nearby samples, so that spectral clustering scales to large datasets. A similar strategy is possible for k-MST, but the descriptor would then have to be estimated from these centers rather than from individual local neighborhoods.''}
+\end{reply}
+
+\reviewersection
+
+\begin{point}
+The authors have satisfactorily addressed my main concerns. The revision clarifies the descriptor's eigenbasis and dimensional-parity dependence, corrects the visualization, qualifies the computational claims, and adds neighborhood-sensitivity and repeated-subsampling analyses. The method is now more appropriately presented as an empirical graph-reweighting approach with explicit limitations. I recommend acceptance.
+\end{point}
+
+\begin{reply}
+% [TODO: Resposta ao Reviewer 2]
+\end{reply}
+
+\section*{Summary of Main Revisions}
+
+\begin{enumerate}[label=(\roman*)]
+    \item % [TODO: Resumo das revisões realizadas]
+\end{enumerate}
+
+\end{document}

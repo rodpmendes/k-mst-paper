@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{fullpage}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+
+% ---------------------------------------------------------
+% Reviewer / comment counters
+% ---------------------------------------------------------
+\newcounter{reviewer}
+\setcounter{reviewer}{0}
+
+\newcounter{point}[reviewer]
+\setcounter{point}{0}
+
+\renewcommand{\thereviewer}{\arabic{reviewer}}
+\renewcommand{\thepoint}{R\thereviewer.\arabic{point}}
+
+\newcommand{\reviewersection}{
+    \stepcounter{reviewer}
+    \setcounter{point}{0}
+    \bigskip
+    \hrule
+    \section*{Reviewer \thereviewer}
+}
+
+\newenvironment{point}
+{
+    \refstepcounter{point}
+    \bigskip
+    \noindent
+    \textbf{Comment~\thepoint.}~\itshape
+}
+{
+    \par
+}
+
+\newenvironment{reply}
+{
+    \medskip
+    \noindent
+    \textbf{\textcolor{blue}{Response:}}~
+    \color{blue}
+}
+{
+    \par
+    \medskip
+    \color{black}
+}
+
+\newenvironment{editorcomment}
+{
+    \bigskip
+    \noindent
+    \textbf{Associate Editor Comment.}~\itshape
+}
+{
+    \par
+}
+
+\newenvironment{editorreply}
+{
+    \medskip
+    \noindent
+    \textbf{\textcolor{blue}{Response:}}~
+    \color{blue}
+}
+{
+    \par
+    \medskip
+    \color{black}
+}
+
+% ---------------------------------------------------------
+% Title information
+% ---------------------------------------------------------
+\title{Response to Reviewers}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\vspace{-1cm}
+
+\noindent
+\textbf{Manuscript Number:} TPAMI-2026-01-0103\\
+\textbf{Manuscript Title:} Shape operator based minimum spanning tree clustering for nonlinear data\\
+\textbf{Journal:} IEEE Transactions on Pattern Analysis and Machine Intelligence\\
+\textbf{Manuscript Type:} Regular\\
+
+\vspace{0.5cm}
+
+\noindent
+Dear Editor-in-Chief, Associate Editor, and Reviewers,\\
+
+\noindent
+We would like to thank the Editor-in-Chief, the Associate Editor, and the Reviewers for their careful evaluation of our manuscript and for the constructive comments and suggestions. We appreciate the opportunity to revise our work. The feedback has been very valuable in improving the clarity, technical rigor, experimental validation, and positioning of the manuscript.
+
+In the revised version, we have carefully addressed all comments raised by the reviewers. In particular, we clarified the construction and connectivity of the $k$-NN graph, revised the mathematical description of the curvature estimator and the shape-operator approximation, specified the normalization and stabilization procedures used in the curvature-aware edge weights, corrected inconsistencies in the description of high-dimensional preprocessing and MST edge-cutting, expanded the discussion of related work, and strengthened the experimental validation where necessary.
+
+For clarity, our point-by-point responses are provided below. All major changes in the revised manuscript are highlighted in \textcolor{blue}{blue}.
+
+\vspace{0.5cm}
+
+\noindent
+Sincerely,\\
+The Authors
+
+\vspace{0.8cm}
+
+\section*{Associate Editor Comment}
+
+\begin{editorcomment}
+Based on two qualified reviewers, this paper should be revised accordingly.
+\end{editorcomment}
+
+\begin{editorreply}
+We thank the Associate Editor for handling the review process and for giving us the opportunity to revise our manuscript. We have carefully considered all comments from both reviewers and revised the manuscript accordingly. The detailed responses and the corresponding modifications are described below.
+\end{editorreply}
+
+% =========================================================
+% REVIEWER 1
+% =========================================================
+
+\reviewersection
+
+\begin{point}
+The paper constructs a minimum spanning tree on a $k$NN graph, but a $k$NN graph is not necessarily connected. The authors should clarify whether the $k$NN graph is symmetrized and whether its connectivity is checked in the experiments. If the $k$NN graph is disconnected, does the algorithm increase the number of neighbors until the graph becomes connected, construct spanning trees separately on each connected component, or use another strategy to connect different components? This issue affects the existence of the MST and the final clustering results.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for pointing out that the symmetrization and connectivity properties of the graph construction were not sufficiently described in the original manuscript.
+
+In the implementation used in the reported experiments, the neighborhood matrix returned by the k-NN construction is converted into an undirected graph. Therefore, at the adjacency level, an edge $\mathbf{x}_i,\mathbf{x}_j$ is retained whenever $\mathbf{x}_j$ is among the $k$ nearest neighbors of $\mathbf{x}_i$, or vice versa. This corresponds to union symmetrization of the directed k-NN relation.
+
+Connectivity is guaranteed by construction before the curvature-aware reweighting and MST extraction. Specifically, the undirected k-NN graph is augmented with the $n-1$ edges of a Euclidean minimum spanning tree spanning all samples. Since these edges already form a spanning tree over the complete vertex set, the augmented graph is necessarily connected, even when the original k-NN graph contains multiple connected components.
+
+Consequently, the algorithm neither increases the neighborhood size until connectivity is reached nor constructs separate spanning trees for individual connected components. Instead, the same Euclidean MST backbone is used consistently to guarantee global connectivity. In the revised implementation, we additionally included an explicit connectivity assertion after the augmentation step. This assertion is only a consistency check and does not alter the graph construction, the edge weights, or the reported clustering procedure.
+
+We have clarified these points in the revised manuscript in the subsection \textit{A curvature-aware MST-based clustering}.algorithm
+
+
+
+\end{reply}
+
+\begin{point}
+The paper defines the curvature-aware edge weight as Eq.~(12), but the rationale behind this design needs further explanation. If $K_i$ denotes Gaussian curvature, its value may be negative and may also vary greatly across different data scales or dimensionality-reduced spaces. The authors should clarify whether the curvature values are normalized, converted to absolute values, shifted, or clipped, and explain why this edge-weighting form can stably reflect the idea that ``high-curvature edges should be penalized.''
+\end{point}
+
+\begin{reply}
+We thank the reviewer for requesting this clarification. In the revised manuscript, we now state explicitly that the raw curvature scores are min--max normalized separately for each dataset to the interval $[0,1]$; no separate absolute-value conversion or clipping is applied. We also revised the edge-weight equation to use the normalized scores and explained that the resulting curvature factor is non-negative, bounded, and monotone in each endpoint score, thereby penalizing edges incident to points with larger normalized curvature. The normalization equation, revised edge-weight definition, and corresponding rationale are provided in the subsection \textit{Building the curvature-aware $k$-graph}.
+\end{reply}
+
+\begin{point}
+The mathematical definition of the shape operator and curvature estimation in this paper is not sufficiently clear. The shape operator usually depends on the tangent space, normal space, and the first and second fundamental forms of a manifold. However, this paper deals with general high-dimensional point-cloud data, where the true manifold dimension is unknown and the normal vectors are not explicitly estimated. The authors should provide detailed explanations of the dimensions and computational procedures of the local Hessian, the first fundamental form, the second fundamental form, and the shape operator. In addition, for high-dimensional small-sample data, the local covariance matrix is often singular or ill-conditioned. The authors should clarify whether regularization, pseudo-inverse computation, or other numerical stabilization strategies are used.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this important technical comment. We expanded the curvature-estimation description to specify the coordinate representation, matrix dimensions, and computational steps used to construct the local covariance, Hessian-inspired matrix, fundamental-form surrogates, and shape operator. We now clarify that the method operates in the $m$-dimensional input or reduced space without explicitly estimating normal vectors or the intrinsic manifold dimension. For numerical stability, the local covariance is regularized as $\Sigma_i\leftarrow\Sigma_i+10^{-4}I_m$; no pseudo-inverse is used. These details were added to the subsections on the first and second fundamental forms, the shape operator, and Algorithm~1.
+\end{reply}
+
+\begin{point}
+The description of high-dimensional data preprocessing is not sufficiently consistent. In the complexity analysis, the paper states that PCA is used to reduce the dimensionality to 25 when $m>80$, while in the experimental section it states that UMAP is used to reduce the dimensionality to $\min(n-1,100)$ when $m>850$. Since the paper includes several datasets with more than ten thousand dimensions, dimensionality reduction can significantly affect curvature estimation and the final clustering results. The authors should clearly specify the dimensionality reduction method, threshold, target dimension, and parameter settings used in each group of experiments, and clarify whether all baseline methods use the same reduced-dimensional representation. Relevant ablation studies are recommended to distinguish whether the performance improvement comes from the curvature-aware MST itself or from PCA/UMAP dimensionality reduction.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for identifying this inconsistency. We revised the manuscript to distinguish the two dimensionality-reduction stages used in the experiments. PCA to 25 components, applied when $m>50$, is internal to the curvature-estimation routine. In the second experiment, UMAP was applied only to the datasets explicitly listed in the experimental protocol, using the reported target dimensions and \texttt{random\_state=42}. We also clarified that the baseline methods, the k-MST graph, and cluster extraction use the same standardized representation obtained after dataset-specific preprocessing; the internal PCA representation is used only to compute curvature scores. Finally, we explain that the Euclidean MST versus k-MST comparison uses an identical graph and extraction representation, thereby isolating the effect of curvature-aware reweighting. These details were added to Algorithm~1, the complexity discussion, and the two experimental subsections.
+\end{reply}
+
+\begin{point}
+The description of the MST edge-cutting strategy is not sufficiently consistent. In the main text, the paper states that edges are examined in decreasing order of curvature-weighted cost and that removals producing the largest improvement in WCSS are accepted. In Algorithm~2, however, the selected edge is the one that minimizes WCSS among all candidate edges. In the complexity analysis, the paper further states that the algorithm removes the $k-1$ ``most penalized edges.'' The authors should clarify which edge-cutting strategy is actually used in the implementation, and revise the pseudocode and complexity analysis accordingly.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this careful observation. We clarified that the adopted procedure is a greedy divisive strategy based on WCSS minimization. At each iteration, every remaining tree edge is tested and the candidate producing the smallest WCSS is selected. In the experimental code, WCSS minimization is implemented through the mathematically equivalent maximization of the Calinski--Harabasz index, since all candidate removals at a given iteration produce the same number of clusters. We removed the inconsistent descriptions based on edge-weight ordering and direct removal of the most penalized edges, and aligned the subsection, Algorithm~2, and complexity analysis. For transparency, both experimental codes include an auxiliary function that explicitly computes WCSS for a given partition; this function supports independent verification but is not called by the pipeline that generated the reported results.
+\end{reply}
+
+\begin{point}
+The reviewer suggested adding important references related to local-density-peak-based MST clustering, including:
+\begin{itemize}
+    \item Clustering with local density peaks-based minimum spanning tree, IEEE Transactions on Knowledge and Data Engineering, 2021, 33(2), 374--387. DOI: 10.1109/TKDE.2019.2930056.
+    \item Fast LDP-MST: an efficient density-peak-based clustering method for large-size datasets, IEEE Transactions on Knowledge and Data Engineering, 2023, 35(5), 374--387. DOI: 10.1109/TKDE.2022.3150403.
+\end{itemize}
+\end{point}
+
+\begin{reply}
+We thank the reviewer for suggesting these relevant references. We added both LDP-MST and Fast LDP-MST to the revised manuscript and expanded the related-work discussion in the Introduction. We now distinguish their density-peak-based representation and MST construction from the proposed sample-level, curvature-aware graph reweighting. This comparison presents the methods as complementary density-driven and geometry-driven approaches rather than claiming strict superiority of either formulation.
+\end{reply}
+
+% =========================================================
+% REVIEWER 2
+% =========================================================
+
+\reviewersection
+
+\begin{point}
+The ``shape operator'' construction deserves more careful justification. The discrete shape operator is defined as $\mathcal{S}_i = \mathbb{II}_i \mathbb{I}_i^{-1} \approx \mathcal{H}_i \Sigma_i$. Since $\mathcal{H}_i = H_iH_i^\top$ is symmetric positive semi-definite, it is unclear how signed curvature information is preserved. Relatedly, Eq.~(4) states $\mathbb{I}_i \approx \Sigma_i^{-1}$, but Eq.~(8) uses $\Sigma_i$ instead of $\Sigma_i^{-1}$. The authors should clarify the coordinate system used and the consistency of these choices.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this detailed and important comment. We agree that, because $\mathcal{H}_i=H_iH_i^{\top}$ is positive semi-definite, the construction does not retain the full orientation-dependent signed-curvature information of the classical shape operator. We clarified that the proposed quantity remains based on the shape-operator factorization, through data-driven surrogates of the first and second fundamental forms, but is interpreted as an orientation-agnostic geometric descriptor rather than a complete signed-curvature reconstruction. We also resolved the apparent inconsistency between Eqs.~(4) and~(8): since $\mathbb{I}_i\approx\Sigma_i^{-1}$, it follows that $\mathbb{I}_i^{-1}\approx\Sigma_i$, which is the factor used in the implemented expression. The experimental pipeline uses the dataset-wise normalized descriptor for graph reweighting.
+
+\end{reply}
+
+\begin{point}
+Eqs.~(5)--(6) are underspecified. It is not clear whether $U_k^2$ denotes elementwise squaring, an outer product, or evaluation of squared coordinates; what is being regressed onto $X_i$ to obtain coefficients; or how those coefficients are reshaped into $H_i$ and what its dimensions are. A more precise statement of the least-squares problem would make the method reproducible from the paper alone.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for identifying this ambiguity. The original wording incorrectly suggested a fitted quadratic model. We clarified that no least-squares regression is performed: $U_j^2$ denotes the elementwise square $U_j\odot U_j$, the cross terms are elementwise products $U_j\odot U_l$, and these vectors are directly concatenated to form $H_i\in\mathbb{R}^{m\times p}$, with $p=m(m+1)/2$. The implemented Gram matrix is then $\mathcal{H}_i=H_iH_i^{\top}\in\mathbb{R}^{m\times m}$. We removed the misleading Taylor-coefficient language and added the explicit construction and dimensions to the revised manuscript.
+\end{reply}
+
+\begin{point}
+No statistical significance analysis is provided. Tables II, IV, and V show point estimates without standard deviations, confidence intervals, or rank tests, and without averaging over runs except for k-means. The reviewer suggests reporting mean $\pm$ standard deviation over multiple runs and applying a non-parametric rank test over datasets, such as Friedman with Nemenyi post-hoc.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this important suggestion. We added inferential analyses across datasets for both experimental sets. For the paired Euclidean MST versus k-MST comparison, we report two-sided Wilcoxon signed-rank tests with Holm correction across the four indices, rank-biserial effect sizes, and bootstrap confidence intervals for the mean paired gains. For the four-method comparison, we use Friedman omnibus tests followed by paired Wilcoxon signed-rank comparisons between k-MST and each baseline, with Holm correction within each index. This post-hoc procedure directly addresses the planned pairwise comparisons while controlling multiplicity. We also clarified the repetition protocol: the first-experiment pipelines are deterministic under the fixed settings, whereas k-means in the second experiment is averaged over 100 random initializations. We therefore do not report artificial run-level deviations for deterministic procedures; instead, datasets are treated as paired blocks in the non-parametric analyses. The empirical claims were revised to describe statistically supported aggregate advantages rather than universal superiority.
+
+\end{reply}
+
+\begin{point}
+The comparison protocol in Experiment 2 needs clarification. In Section IV.B, UMAP is applied for $m>850$, reducing to $\min(n-1,100)$ dimensions, but it is not specified whether the same UMAP embedding is used as input to spectral clustering and k-means or whether they operate on the original features. The reviewer also notes that UMAP does not isometrically preserve geodesic distances, so the curvature estimated downstream is a property of the embedding rather than of the original data manifold. It would be useful to note this and ideally demonstrate that the curvature signal remains informative after UMAP.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this important comment. We clarified that, after dataset-specific preprocessing, the same standardized primary representation is used by k-means, spectral clustering, HDBSCAN, the k-MST graph, and cluster extraction. For datasets processed with UMAP, the shape-operator-based descriptor is computed on that embedding, or on its internal 25-dimensional PCA projection when the embedding has more than 50 components. We now state explicitly that this descriptor characterizes the working representation rather than the unknown original manifold and that no isometric preservation of geodesic distances by UMAP is assumed. The reported results therefore compare the complete stated pipelines. They show that the descriptor remains useful under this protocol, but do not isolate the respective contributions of UMAP and curvature-aware reweighting; we added this limitation to the manuscript.
+\end{reply}
+
+\begin{point}
+Hyperparameter selection should be documented. The paper claims $k=\lfloor \log_2 n \rfloor$, but no sensitivity analysis is provided and no per-dataset value of $k$ is given. The hyperparameters of spectral clustering, HDBSCAN, and k-means are also not reported. A sensitivity plot for $k$ on representative datasets and a statement of how baseline hyperparameters were chosen would address this.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this valuable suggestion. We now state that k-MST uses the fixed data-adaptive rule $k=\operatorname{round}(\log_2 n)$ for both the exact $k$-NN graph and the local curvature neighborhood. This rule is determined solely from the sample size, without dataset-specific tuning or use of class labels; the realized values range from 6 to 12 and are reproducible directly from the sample counts in the dataset tables. We also documented the baseline configurations used in the code: k-means with \texttt{init='random'} and \texttt{n\_init=1}, repeated 100 times; spectral clustering with \texttt{affinity='nearest\_neighbors'}; and HDBSCAN with \texttt{min\_cluster\_size=10}, with unlisted parameters left at their library defaults. These revisions make the parameter-selection protocol explicit and reproducible and ensure that no method receives dataset-specific hyperparameter optimization based on the reported labels or scores.
+\end{reply}
+
+\begin{point}
+An ablation of the weighting scheme would strengthen the paper. The reviewer suggests comparing the proposed weighting $w_C=(K_i+K_j)d_E$ with alternatives such as $\max(K_i,K_j)d_E$, $(1+K_i+K_j)d_E$, curvature-only weighting, and also comparing mean curvature $M_i$ with Gaussian curvature $K_i$.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this constructive suggestion. We strengthened the manuscript by identifying the first experimental set as a controlled ablation of the adopted curvature-aware factor: the Euclidean and k-MST pipelines share the data representation, neighborhood size, graph topology, connectivity backbone, number of clusters, and WCSS/CH-equivalent extraction criterion, and differ only in whether the graph retains Euclidean weights or uses the normalized endpoint descriptors. We also expanded the rationale for the adopted sum: it is symmetric, incorporates both endpoints, remains monotone in each normalized score, and retains Euclidean distance as the proximity component. The manuscript now contrasts this role conceptually with maximum-based, constant-offset, and curvature-only alternatives. We further clarify that the determinant-based descriptor is the one used throughout the reported pipeline, while the trace-based quantity is presented as a related descriptor. Accordingly, the empirical conclusions are stated specifically for the adopted formulation rather than as a claim of unique optimality among all possible weighting rules.
+\end{reply}
+
+\begin{point}
+Figure~2 is useful to show the concentration of curvature but does not show clustering results. The two-moons dataset is well suited for a side-by-side comparison of Euclidean MST clustering and k-MST clustering on synthetic data.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this helpful observation. We revised the text and caption to clarify that Fig.~2 is a diagnostic visualization of the local geometric descriptor, not a clustering result. The interleaving-moons panel is retained because it illustrates how the descriptor varies over a nonlinear geometry. We now connect this visualization explicitly to the controlled comparison in Section~IV-A, where Euclidean MST and curvature-aware k-MST use the same representation, graph topology, and extraction criterion and differ only in edge reweighting. Thus, the synthetic figure illustrates the spatial signal supplied to the method, while the controlled experiment evaluates its effect on clustering.
+\end{reply}
+
+\begin{point}
+Eq.~(9) defines mean curvature as $M_i=\mathrm{tr}(\mathcal{S}_i)$, but mean curvature is generally $\frac{1}{m}\mathrm{tr}(\mathcal{S})$. A brief comment on the selection of this convention would be useful.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for pointing this out. We revised Eq.~(9) to follow the standard averaged trace convention:
+\[
+M_i = \frac{1}{m}\mathrm{tr}(\mathcal{S}_i),
+\]
+and clarified that the unnormalized trace differs only by the positive constant factor $m$ within a fixed-dimensional representation. The reported edge reweighting and all experimental results use the determinant-based descriptor $K_i$, rather than $M_i$; therefore, this correction does not modify the implemented pipeline or any reported result.
+\end{reply}
+
+\begin{point}
+The cost of evaluating WCSS for each candidate edge at each step has not been analyzed. Using $n-1$ candidate edges, a naive evaluation of WCSS can make the cluster extraction stage more expensive than the claimed $O(n\log n)$. The data structures used should be specified.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this important observation. We corrected the complexity analysis to match the implemented greedy procedure. For $c$ requested clusters, each of the $c-1$ iterations evaluates $O(n)$ remaining tree edges. For every candidate, the NetworkX forest is updated, its connected components are enumerated into a NumPy label array, and the scikit-learn Calinski--Harabasz score---equivalent here to WCSS minimization---is computed in $O(nm)$ time. The resulting cluster-extraction cost is therefore $O(cn^2m)$, rather than $O(n\log n)$. We also specified the graph and label data structures and noted that the direct implementation uses neither dynamic-tree maintenance nor cached component statistics.
+\end{reply}
+
+\begin{point}
+The complexity discussion mentions approximate nearest neighbor methods, but the experiments appear to use exact $k$NN. The authors should mark the one actually used.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this clarification request. We now state explicitly that both experimental codes use exact Euclidean neighbor search through scikit-learn's \texttt{kneighbors\_graph} and \texttt{NearestNeighbors} routines. The latter uses \texttt{algorithm='auto'}, which selects among exact backends and does not invoke an approximate-neighbor method. Approximate nearest-neighbor search is mentioned only as a possible scalability extension and was not used to obtain the reported results.
+\end{reply}
+
+\begin{point}
+Section IV.B refers to ``30 real datasets,'' but Table III lists 32 entries.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for catching this inconsistency. We corrected Section~IV.B to state that the second experiment contains 32 datasets, consistently with Table~III and the experimental code.
+\end{reply}
+
+\begin{point}
+For datasets labeled ``50\%'' or ``25\%'', the sampling protocol should be specified, including whether sampling is random, stratified, and whether a fixed seed was used.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this comment. We now specify that the reduced datasets were sampled with scikit-learn's \texttt{train\_test\_split}, using \texttt{train\_size=0.5} for datasets labeled 50\%, \texttt{train\_size=0.25} for those labeled 25\%, and \texttt{random\_state=42}. The code uses default random shuffling and does not pass \texttt{stratify}; therefore, the sampling is reproducible random sampling, not explicitly class-stratified. We also listed the affected datasets separately for each experimental set.
+\end{reply}
+
+\begin{point}
+The variable $k$ is used in several different contexts throughout the paper, including the number of neighbors in the $k$NN graph, the number of clusters in Algorithm~2, and summation indices. A notation table or renaming one of these variables would help readability.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this helpful suggestion. We revised the notation consistently with the implementation: $k$ now denotes only the nearest-neighbor count used by the graph and local descriptor, while $c$ denotes the requested number of clusters. Algorithm~2, the cluster-extraction description, and the complexity analysis use $c$ and $c-1$ accordingly. We also replaced $k$ as a summation index with $r$ and added an explicit notation statement to the method section.
+\end{reply}
+
+\begin{point}
+The conceptual novelty appears incremental with respect to existing literature on curvature-based graph clustering. It would make the paper stronger if the authors could compare the proposed notion of curvature to existing notions of discrete curvature, such as Ollivier-Ricci and Forman-Ricci curvature, and show the advantage of the proposed notion either empirically or conceptually.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this important comment. We added a conceptual comparison with Ollivier--Ricci and Forman--Ricci curvature, following the reviewer's suggested empirical-or-conceptual alternative. Ollivier--Ricci is an edge-level transport contraction defined from neighborhood measures and Wasserstein distance, while Forman--Ricci is a local combinatorial edge curvature derived from weighted incidence relations. In contrast, the proposed score is computed per vertex from coordinate neighborhoods before MST extraction and is used to inject local second-order information from the working point-cloud representation into edge reweighting. We also discuss the complementary tradeoff: graph Ricci curvatures characterize the selected graph itself, whereas the proposed descriptor retains coordinate-level information but depends on the data representation and neighborhood scale. The revised manuscript therefore positions the contribution without claiming universal superiority over discrete Ricci alternatives.
+\end{reply}
+
+% <review-response revision="2" id="R2.15" part="mfeat-karhunen-pca-random-state">
+\begin{point}
+The k-MST ARI for mfeat-karhunen is 0.6088 in Table II and 0.6641 in Table VI. Please explain any preprocessing, implementation or randomness differences that account for these values.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for pointing out this discrepancy. We have clarified the experimental protocol in Section~IV: in the original experiments, datasets with more than 50 features underwent PCA to 25 components solely for curvature estimation, without a fixed \texttt{random\_state}. When scikit-learn selected its randomized SVD solver, separate runs could produce different projections and k-MST scores, which can account for variation between the tables. The original random states were not recorded, so the exact PCA realizations behind the reported values cannot be identified; we therefore retain both values as outputs of their respective runs.
+\end{reply}
+% </review-response>
+
+% =========================================================
+% FINAL SUMMARY OF CHANGES
+% =========================================================
+
+\section*{Summary of Main Revisions}
+
+In response to the reviewers' comments, the manuscript has been revised as follows:
+
+\begin{enumerate}[label=(\roman*)]
+    \item We clarified union symmetrization of the $k$-NN graph, augmentation with a global Euclidean MST connectivity backbone, and the use of exact nearest-neighbor search in the reported experiments.
+    \item We expanded the coordinate-space construction, dimensions, interpretation, and numerical stabilization of the shape-operator-based local descriptor, including covariance regularization and the absence of pseudo-inverse computation.
+    \item We revised the curvature normalization and edge-weighting description, including the dataset-wise min--max transformation, the role of the two endpoint scores, and the rationale and scope of the adopted determinant-based descriptor.
+    \item We corrected the preprocessing protocol by distinguishing the internal PCA used only for curvature estimation from the dataset-specific UMAP embeddings used in the second experiment, clarifying that the original PCA runs did not fix the random state, and stating that all compared methods share the same primary representation.
+    \item We aligned the cluster-extraction description and Algorithm~2 with the implementation: all remaining tree edges are evaluated greedily, and WCSS minimization is implemented through equivalent Calinski--Harabasz maximization.
+    \item We corrected the complexity analysis, specified the NetworkX and NumPy data structures used during cluster extraction, and reported the direct greedy extraction cost as $O(cn^2m)$.
+    \item We added paired Wilcoxon tests, Holm multiplicity correction, rank-biserial effect sizes, and Friedman omnibus tests as appropriate for the two experimental designs, while revising the empirical claims to describe aggregate rather than universal superiority.
+    \item We documented the neighborhood rule and its realized range, baseline configurations, repetition protocol, exact dataset counts, and reproducible non-stratified sampling used for datasets labeled 50\% or 25\%.
+    \item We removed the overload of $k$ by reserving it for the nearest-neighbor count, using $c$ for the requested number of clusters, and renaming summation indices.
+    \item We clarified that the Euclidean-MST comparison is a controlled ablation of the adopted curvature-aware reweighting and that Fig.~2 is a diagnostic visualization of the local descriptor rather than a clustering result.
+    \item We expanded the related-work discussion to include LDP-MST and Fast LDP-MST and added a conceptual comparison with Ollivier--Ricci and Forman--Ricci curvature without claiming universal superiority over these alternatives.
+    \item We corrected the averaged mean-curvature convention and clarified that the reported pipeline and results use the determinant-based descriptor.
+    \item We further condensed the manuscript to meet the 12-page limit, streamlining the results discussion and author biographies while preserving key findings and biographical details.
+\end{enumerate}
+
+We believe these revisions substantially improve the clarity, reproducibility, technical soundness, and empirical support of the manuscript.
+
+\end{document}
