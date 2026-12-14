@@ -157,7 +157,7 @@ Several indices in Table~I are identical or nearly identical under the two dista
 \end{point}
 
 \begin{reply}
-We thank the reviewer for this observation. Section~III-A has been extended with an analysis of the agreement between the MST edge sets and the resulting partitions, together with a characterization of the distribution of the normalized descriptor. We have also investigated the numerical sensitivity of the descriptor and its impact on the reproducibility of individual results and the aggregate statistical conclusions.
+We thank the reviewer. Section~III-A reports the normalized score range and concentration. On AP\_Colon\_Prostate, 7 of 354 edges changed (1.98\%), yet the reference partitions were identical. WCSS selected the same edge in all 22 trees. Ten perturbed replicates yielded an ARI of 0.9103 and ten yielded 0.9227. We distinguish the five-dataset sensitivity analysis from the separate robustness analysis (29 datasets perturbed 20 times each, six retaining reference results after screening).
 % [TODO R1.4 FINAL VALIDATION: Reconcile the original results with those of the additional experiments, verify descriptor distributions, MST edge-set differences, partition agreement, AP_Colon_Prostate results, perturbation robustness, and statistical significance. Update Table I and related statistical results only after protocol validation.]
 \end{reply}
 
@@ -166,8 +166,9 @@ Many values in Table~III are identical across algorithms. For GLI, spectral clus
 \end{point}
 
 \begin{reply}
-We thank the reviewer for this observation. Section~III-B has been extended with an analysis of partition agreement across clustering methods and the impact of ties on the Wilcoxon signed-rank tests. We have also compared different conventions for handling zero differences and investigated the influence of the UMAP-based representation on the statistical comparisons.
-% [TODO R1.5 FINAL VALIDATION: Verify partition agreement for the exact dataset--method pairs identified by the reviewer, including AP_Colon_Kidney; verify nonzero paired differences separately for each metric, Pratt and Wilcoxon conventions, Holm-adjusted p-values, UMAP-stratified results, UMAP version, k-means repetition protocol, and 11_Tumors preprocessing. Reconcile Table III and the statistical tables with the final experimental protocol.]
+We thank the reviewer. Section~III-B reports 28, 31, and 30 nonzero differences per index against spectral clustering, HDBSCAN, and k-means, respectively, using the published Table~III values. Pratt's and conventional Wilcoxon procedures preserved the original conclusions. In a new run, the counts were 29, 31, and 30 (tolerance $10^{-14}$), with all 12 comparisons significant under both conventions (Holm-adjusted $p\leq0.00172$). We report UMAP-stratified results separately.
+
+In the new targeted run, spectral clustering matched k-MST exactly on GLI and AP\_Colon\_Prostate, as did HDBSCAN on AP\_Colon\_Prostate. On AP\_Breast\_Kidney and AP\_Colon\_Kidney, all 100 k-means runs per dataset matched k-MST exactly. Spectral clustering yielded between-partition ARIs of 0.8840 and 0.0157 against k-MST, respectively. These findings do not establish partition identity in the original experiments.
 \end{reply}
 
 \begin{point}
@@ -175,8 +176,9 @@ The cost of greedy edge removal needs empirical data. This stage costs $O(cn^2m)
 \end{point}
 
 \begin{reply}
-We thank the reviewer for this observation. Section~III now includes an empirical comparison of runtime and peak memory for the five evaluated methods, together with an analysis of the computational cost of the individual stages of k-MST. The complexity analysis in Section~II has also been corrected, and the computational limitations discussed in the manuscript have been updated accordingly.
-% [TODO R1.6 FINAL VALIDATION: Verify runtime and peak-memory measurements, hardware and software configuration, per-dataset results, stage-wise decomposition, and k-means timing protocol. Complete the presentation of the per-dataset measurements.]
+% <review-response revision="3" id="R1.6" part="runtime-memory-reply">
+We thank the reviewer for this suggestion. Section~II corrects the complexity analysis. Section~III reports runtimes for all five methods on both benchmarks (35 and 32 datasets) and shows that greedy extraction accounted for a median of 75.28\% and 73.21\% of k-MST runtime, respectively. We summed the relevant MST stage times after excluding shared preprocessing. We sampled process RSS every 10~ms without isolating methods, so the observed maxima cannot establish method-specific or incremental memory peaks. Other experiments ran concurrently during the second benchmark.
+% </review-response>
 \end{reply}
 
 \begin{point}
