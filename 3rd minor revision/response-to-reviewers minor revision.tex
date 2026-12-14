@@ -177,7 +177,7 @@ The cost of greedy edge removal needs empirical data. This stage costs $O(cn^2m)
 
 \begin{reply}
 % <review-response revision="3" id="R1.6" part="runtime-memory-reply">
-We thank the reviewer for this suggestion. Section~II corrects the complexity analysis. Section~III reports runtimes for all five methods on both benchmarks (35 and 32 datasets) and shows that greedy extraction accounted for a median of 75.28\% and 73.21\% of k-MST runtime, respectively. We summed the relevant MST stage times after excluding shared preprocessing. We sampled RSS every 10~ms for the entire process without isolating methods. These observations cannot establish method-specific or incremental memory peaks. Other experiments ran concurrently during the second benchmark. The main k-MST repository provides runtimes by dataset, method, and stage, along with process-level RSS measurements.
+We thank the reviewer for this suggestion. Section~II corrects the complexity analysis. Section~III reports runtimes for all five methods on both benchmarks (35 and 32 datasets) and shows that greedy extraction accounted for a median of 75.28\% and 73.21\% of k-MST runtime, respectively. We summed the relevant MST stage times after excluding shared preprocessing. We sampled RSS every 10~ms for the entire process without isolating methods. These observations cannot establish method-specific or incremental memory peaks. Other experiments ran concurrently during the second benchmark. The main k-MST repository provides runtimes by dataset, method, and stage, along with process-level RSS measurements. The repository has also been updated with detailed documentation of the experimental protocols, implementation, execution instructions, archived results, and reproducibility limitations.
 % </review-response>
 \end{reply}
 
@@ -221,6 +221,8 @@ We thank the reviewer for the constructive feedback throughout the review proces
 \item Corrected the computational complexity analysis and incorporated empirical runtime comparisons and process-level RSS measurements.
 
 \item Restored Equation~(7) and incorporated the recommended related work into the discussion of computational scalability.
+
+\item Updated the public repository with the additional experimental implementations, archived results, and comprehensive documentation to facilitate reproducibility.
 \end{enumerate}
 
 \end{document}
