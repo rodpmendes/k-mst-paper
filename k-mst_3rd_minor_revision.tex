@@ -666,7 +666,7 @@ on real-world and synthetic data.
 % <review-response revision="3" id="R1.6" part="experimental-scope-update">
 \removed{The computational properties of the implemented
 pipeline are characterized analytically in Section~II; no empirical runtime or
-peak-memory comparison among the evaluated methods is reported.} \revision{The computational properties of the implemented pipeline are characterized analytically in Section~II and empirically evaluated through runtime and peak-memory comparisons among the five evaluated methods.}
+peak-memory comparison among the evaluated methods is reported.} \revision{Section~II characterizes computational costs analytically. Section~III compares runtimes across five methods and reports resident set size (RSS) for the process as a whole.}
 % </review-response>
 All real-world
 datasets used in the experiments are publicly available at
@@ -727,15 +727,15 @@ This first experimental set also provides a controlled ablation of the adopted c
 % </review-response>
 
 % <review-response revision="3" id="R1.2" part="descriptor-ablation">
-\revision{In an additional ablation analysis separate from the original comparison in Table~\ref{tab:results1}, we compared k-MST with three reweighting controls across the 35 datasets: constant positive scores, which are equivalent to Euclidean edge weighting; randomly permuted descriptor scores, which preserve their empirical distribution while disrupting their association with individual samples; and uniformly distributed random scores in $[0,1]$. The two randomized controls were evaluated using 20 random seeds each. The mean ARI improvements over Euclidean MST were 0.043, 0.012, and 0.003 for the original, permuted, and uniform descriptors, respectively. The original descriptor significantly outperformed all three controls across the four evaluation indices (Holm-adjusted $p\leq0.046$), whereas neither randomized control showed a statistically significant improvement over constant weighting.}
+\revision{The additional ablation analysis uses constant positive scores, which preserve Euclidean edge ordering, randomly permuted scores, which preserve the descriptor distribution while disrupting its association with samples, and uniform random scores in $[0,1]$.}
 % </review-response>
 
 % <review-response revision="3" id="R1.2" part="mst-topology-and-partitions">
-\revision{The proposed reweighting modified the MST edge set in 34 of the 35 datasets and the resulting partition in 33 datasets. These results indicate that the association between the descriptor values and their corresponding samples contributes to clustering performance beyond the evaluated arbitrary reweighting controls. The contribution is mediated by changes in the MST topology and the resulting candidate partitions, rather than by a direct modification of the WCSS cluster-extraction criterion.}
+\revision{Reweighting can change the MST edge set and hence the candidate partitions available to the unchanged WCSS criterion.}
 % </review-response>
 
 % <review-response revision="3" id="R1.4" part="mst-and-partition-agreement">
-\revision{The topology results for digits, AP\_Uterus\_Kidney, and led7 came from a complementary run distinct from the analysis of AP\_Colon\_Prostate. Both MSTs were identical on digits. On AP\_Uterus\_Kidney, 1.3\% of edges changed without changing the partition. On led7, 0.6\% changed (between-partition ARI 0.998). On AP\_Colon\_Prostate, the reference trees differed in 7 of 354 edges (1.98\%) but yielded identical partitions.}
+\revision{On AP\_Colon\_Prostate, the reference trees differed in 7 of 354 edges (1.98\%) but yielded identical partitions.}
 % </review-response>
 
 % <review-response revision="3" id="R1.4" part="normalized-descriptor-distribution">
@@ -743,9 +743,8 @@ This first experimental set also provides a controlled ablation of the adopted c
 % </review-response>
 
 % <review-response revision="3" id="R1.4" part="perturbation-robustness">
-\revision{For each of five datasets, we applied 20 perturbations of order $10^{-12}$ exclusively to the input of the descriptor computation, keeping full-SVD PCA and single-threaded BLAS throughout. Maximum absolute differences in normalized scores exceeded 0.98 on digits, AP\_Uterus\_Kidney, and AP\_Colon\_Prostate. On AP\_Colon\_Prostate, WCSS selected the same edge in all 22 trees, yet the ARI against the class labels was 0.9103 in ten replicates and 0.9227 in the other ten.}
+\revision{For each of five datasets, we applied 20 perturbations of order $10^{-12}$ exclusively to the input of the descriptor computation, keeping full-SVD PCA and single-threaded BLAS throughout. The maximum absolute difference between each sample's perturbed and unperturbed normalized scores exceeded 0.98 on digits, AP\_Uterus\_Kidney, and AP\_Colon\_Prostate. On AP\_Colon\_Prostate, WCSS selected the same edge in all 22 trees, yet the ARI against the class labels was 0.9103 in ten replicates and 0.9227 in the other ten.}
 
-\revision{With full-SVD PCA and single-threaded BLAS, Euclidean MST scores were unchanged, but k-MST scores changed on 16 of 35 datasets. The mean ARI gain fell from 0.0477 to 0.0428. Gains remained significant for all four indices. In a separate robustness analysis, we perturbed 29 datasets 20 times each using multiplicative factors $1+10^{-12}\epsilon$, $\epsilon\sim\mathcal{N}(0,1)$, and retained reference results for six after initial screening. All four comparisons remained significant after Holm correction in 19 of 20 replicates. Only FM missed significance in the remaining replicate ($p=0.055$).}
 % </review-response>
 
 
@@ -1223,21 +1222,21 @@ At the 5\% level, k-MST significantly outperforms HDBSCAN and k-means for all fo
 % </review-response>
 
 % <review-response revision="3" id="R1.5" part="cross-method-partition-agreement">
-\revision{In the new targeted run, spectral clustering matched the k-MST partition on GLI, and both spectral clustering and HDBSCAN matched it on AP\_Colon\_Prostate. On AP\_Breast\_Kidney and AP\_Colon\_Kidney, all 100 k-means runs per dataset matched k-MST exactly, whereas spectral clustering achieved ARIs of 0.8840 and 0.0157, respectively, relative to k-MST. These results do not establish partition identity in the original experiments.}
+\revision{In a targeted partition-agreement run separate from the second batch of experiments used for statistical testing, spectral clustering matched the k-MST partition on GLI, and both spectral clustering and HDBSCAN matched it on AP\_Colon\_Prostate. On AP\_Breast\_Kidney and AP\_Colon\_Kidney, all 100 k-means runs per dataset matched k-MST exactly, whereas spectral clustering achieved ARIs of 0.8840 and 0.0157, respectively, relative to k-MST. These results do not establish partition identity in the original experiments.}
 % </review-response>
 
 % <review-response revision="3" id="R1.5" part="wilcoxon-zero-differences">
-\revision{For each of the four indices, the published values in Table~\ref{tab:results2} yielded 28, 31, and 30 nonzero paired differences against spectral clustering, HDBSCAN, and k-means, respectively. Both Pratt's convention and conventional Wilcoxon tests excluding zeros preserved the original conclusions. In a new run, the corresponding counts were 29, 31, and 30 (zero tolerance $10^{-14}$). All 12 comparisons were significant under both conventions (Holm-adjusted $p\leq0.00172$).}
+\revision{For each of the four indices, the published values in Table~\ref{tab:results2} yielded 28, 31, and 30 nonzero paired differences against spectral clustering, HDBSCAN, and k-means, respectively. Both Pratt's convention and conventional Wilcoxon tests excluding zeros preserved the original conclusions. In the second batch, the corresponding counts were 29, 31, and 30 (zero tolerance $10^{-14}$). All 12 comparisons were significant under both conventions (Holm-adjusted $p\leq0.00172$).}
 % </review-response>
 
 % <review-response revision="3" id="R1.5" part="umap-stratified-analysis">
-\revision{In the new run, all comparisons were significant across the 19 datasets without UMAP. Significance was less consistent across the 13 datasets with UMAP. This stratification does not isolate the effect of UMAP.}
+\revision{In the second batch, all comparisons were significant across the 19 datasets without UMAP. Significance was less consistent across the 13 datasets with UMAP. This stratification does not isolate the effect of UMAP.}
 % </review-response>
 
 % <review-response revision="3" id="R1.6" part="runtime-memory-benchmark">
 \revision{For the 35- and 32-dataset benchmarks, respectively, median runtimes (s) were 19.765/26.527 for k-MST, 18.568/22.414 for Euclidean MST, 0.131/0.259 for spectral clustering, 0.156/0.066 for HDBSCAN, and 1.475/1.622 for k-means (100 initializations including score computation). We summed the relevant stage times for each MST method, excluding shared preprocessing. The median paired runtime overhead of k-MST relative to Euclidean MST was 4.90\%/6.42\%. Median shares of k-MST runtime were 75.28\%/73.21\% for greedy cluster extraction and 4.49\%/5.84\% for curvature estimation.}
 
-\revision{We sampled process resident set size (RSS) every 10~ms without isolating methods. Maximum observed RSS during graph construction was 10.05/7.62~GiB, respectively. These process-level measurements quantify neither memory exclusive to each method nor incremental peak memory. Other experiments ran concurrently during the second benchmark.}
+\revision{We sampled RSS every 10~ms for the entire process without isolating methods. During graph construction, the maximum observed process RSS was 10.05~GiB for the 35-dataset benchmark and 7.62~GiB for the 32-dataset benchmark. These maxima cannot be attributed to individual methods or interpreted as incremental memory peaks. Other experiments ran concurrently during the second benchmark.}
 % </review-response>
 
 Despite its competitive performance across a wide range of datasets, the proposed k-MST clustering method presents some limitations that should be acknowledged. % <review-response id="R2.5" part="sensitivity-limitation">
@@ -1277,7 +1276,7 @@ For the interested reader, the Python implementation used to generate all the re
 
 We introduced k-MST, which reweights sample-level graph edges using a local shape-operator-inspired score and extracts clusters by cutting the resulting tree. Although the augmented candidate graph has $O(nk)$ edges, the implementation constructs its Euclidean backbone from a dense complete-distance representation.
 % <review-response revision="3" id="R1.6" part="conclusion-computational-limitations">
-\removed{Runtime and peak-memory comparisons were not performed.} \revision{The empirical runtime and peak-memory comparisons identify greedy cluster extraction and dense backbone construction as important computational limitations of the current implementation.}
+\removed{Runtime and peak-memory comparisons were not performed.} \revision{The median share of k-MST runtime spent on greedy cluster extraction exceeded 70\% in both benchmarks. RSS measurements covered the entire process.}
 % </review-response>
 % </review-response>
 

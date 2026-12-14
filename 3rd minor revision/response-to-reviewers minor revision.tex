@@ -138,7 +138,7 @@ The role of curvature in clustering needs clarification. Edge weights affect onl
 \end{point}
 
 \begin{reply}
-We thank the reviewer for this observation. Section~III-A has been extended with an ablation study comparing the proposed descriptor with constant, permuted, and uniformly distributed random scores. We have also reported the changes in the MST edge sets and resulting partitions, clarifying how the proposed reweighting influences cluster extraction through the MST topology.
+We thank the reviewer for this observation. Section~III-A describes the constant, permuted, and uniform random controls and clarifies how changes in MST topology affect the candidate partitions evaluated by WCSS.
 % [TODO R1.2 FINAL VALIDATION: Verify ablation results, Holm-adjusted p-values, MST edge-set differences, partition agreement, and explicit differences in selected cut edges.]
 \end{reply}
 
@@ -148,7 +148,7 @@ The result on synthetic data is missing. Figs.~1 and 2 show only normalized scor
 
 \begin{reply}
 % <review-response revision="3" id="R1.3" part="synthetic-clustering-reply">
-We thank the reviewer for this observation. Section~III now reports mean ARI, AMI, FM, and VM for Euclidean MST and k-MST over 21 realizations of each of the four synthetic datasets. The complete partitions for all four synthetic datasets are available in the \href{https://github.com/rodpmendes/k-mst}{public k-MST repository}. On Two Moons, neither method recovered the true classes exactly using WCSS in any realization. For seed 42, both trees contained a cut that recovered the classes perfectly, illustrating the limitation of the WCSS extraction criterion. We used the true labels to identify the best-ARI cut solely for this diagnostic analysis and left the original algorithm unchanged.
+We thank the reviewer for this observation. Section~III now reports mean ARI, AMI, FM, and VM for Euclidean MST and k-MST over 21 realizations of each of the four synthetic datasets. The complete partitions for all four synthetic datasets are available in the public k-MST repository. On Two Moons, neither method recovered the true classes exactly using WCSS in any realization. For seed 42, both trees contained a cut that recovered the classes perfectly, illustrating the limitation of the WCSS extraction criterion. We used the true labels to identify the best-ARI cut solely for this diagnostic analysis and left the original algorithm unchanged.
 % </review-response>
 \end{reply}
 
@@ -157,8 +157,8 @@ Several indices in Table~I are identical or nearly identical under the two dista
 \end{point}
 
 \begin{reply}
-We thank the reviewer. Section~III-A reports the normalized score range and concentration. On AP\_Colon\_Prostate, 7 of 354 edges changed (1.98\%), yet the reference partitions were identical. WCSS selected the same edge in all 22 trees. Ten perturbed replicates yielded an ARI of 0.9103 and ten yielded 0.9227. We distinguish the five-dataset sensitivity analysis from the separate robustness analysis (29 datasets perturbed 20 times each, six retaining reference results after screening).
-% [TODO R1.4 FINAL VALIDATION: Reconcile the original results with those of the additional experiments, verify descriptor distributions, MST edge-set differences, partition agreement, AP_Colon_Prostate results, perturbation robustness, and statistical significance. Update Table I and related statistical results only after protocol validation.]
+We thank the reviewer. Section~III-A reports the normalized score range and concentration and examines numerical sensitivity on five datasets. On AP\_Colon\_Prostate, 7 of 354 edges changed (1.98\%), yet the reference partitions were identical. WCSS selected the same edge in all 22 trees. Ten perturbed replicates yielded an ARI of 0.9103 and ten yielded 0.9227.
+% [TODO R1.4 FINAL VALIDATION: Complete the global comparison of MST edge sets and partitions once the ongoing ablation is complete.]
 \end{reply}
 
 \begin{point}
@@ -177,7 +177,7 @@ The cost of greedy edge removal needs empirical data. This stage costs $O(cn^2m)
 
 \begin{reply}
 % <review-response revision="3" id="R1.6" part="runtime-memory-reply">
-We thank the reviewer for this suggestion. Section~II corrects the complexity analysis. Section~III reports runtimes for all five methods on both benchmarks (35 and 32 datasets) and shows that greedy extraction accounted for a median of 75.28\% and 73.21\% of k-MST runtime, respectively. We summed the relevant MST stage times after excluding shared preprocessing. We sampled process RSS every 10~ms without isolating methods, so the observed maxima cannot establish method-specific or incremental memory peaks. Other experiments ran concurrently during the second benchmark.
+We thank the reviewer for this suggestion. Section~II corrects the complexity analysis. Section~III reports runtimes for all five methods on both benchmarks (35 and 32 datasets) and shows that greedy extraction accounted for a median of 75.28\% and 73.21\% of k-MST runtime, respectively. We summed the relevant MST stage times after excluding shared preprocessing. We sampled RSS every 10~ms for the entire process without isolating methods. These observations cannot establish method-specific or incremental memory peaks. Other experiments ran concurrently during the second benchmark. The main k-MST repository provides runtimes by dataset, method, and stage, along with process-level RSS measurements.
 % </review-response>
 \end{reply}
 
@@ -214,11 +214,11 @@ We thank the reviewer for the constructive feedback throughout the review proces
 
 \item Expanded the evaluation on synthetic datasets and explicitly discussed the limitations of the WCSS-based cluster-extraction criterion.
 
-\item Investigated numerical reproducibility, descriptor distribution, partition agreement, and robustness under numerical perturbations.
+\item Investigated descriptor distribution, partition agreement, and numerical sensitivity under input perturbations.
 
-\item Examined partition agreement across clustering methods, the treatment of ties in statistical tests, and the influence of UMAP preprocessing.
+\item Examined partition agreement across clustering methods, the treatment of ties in statistical tests, and UMAP-stratified comparisons.
 
-\item Corrected the computational complexity analysis and incorporated empirical runtime and peak-memory comparisons.
+\item Corrected the computational complexity analysis and incorporated empirical runtime comparisons and process-level RSS measurements.
 
 \item Restored Equation~(7) and incorporated the recommended related work into the discussion of computational scalability.
 \end{enumerate}
