@@ -24,6 +24,9 @@
 /k-mst_3rd_minor_revision.pdf
 /k-mst_3rd_minor_revision_clean.pdf
 
+# Carta-resposta da terceira revisão
+/3rd minor revision/response-to-reviewers minor revision.pdf
+
 # Windows
 Thumbs.db
 ehthumbs.db
@@ -34,3 +37,4 @@ Desktop.ini
 # Configurações locais do VS Code
 .vscode/
 *.code-workspace
+/AGENTS.md

@@ -102,7 +102,11 @@
 Dear Editor-in-Chief, Associate Editor, and Reviewers,
 
 \noindent
-% [TODO: Escrever carta de abertura / agradecimento geral]
+We sincerely thank the Associate Editor and the reviewers for their careful evaluation of our manuscript and their constructive feedback throughout the review process.
+
+In this revision, we have expanded the experimental evaluation, clarified the role and limitations of the proposed descriptor, investigated numerical reproducibility, and revised the computational complexity analysis. We have also addressed the remaining presentation and bibliographic issues.
+
+The following sections provide our point-by-point responses and identify the corresponding modifications in the revised manuscript. Additions are highlighted in blue, while removed or replaced text is indicated in red with strikethrough.
 
 \vspace{0.5cm}
 \noindent
@@ -116,7 +120,7 @@ Based on two qualified reviews, this paper should be revised accordingly.
 \end{editorcomment}
 
 \begin{editorreply}
-% [TODO: Resposta ao Associate Editor]
+We thank the Associate Editor for overseeing the review process and providing us with the opportunity to further improve our manuscript. We have revised the manuscript in response to the reviewers' comments, as detailed in the following point-by-point responses.
 \end{editorreply}
 
 \reviewersection
@@ -126,7 +130,7 @@ It should be pointed out that the paper still has the following shortcomings in 
 \end{point}
 
 \begin{reply}
-% [TODO: Resposta geral ao Reviewer 1]
+We thank the reviewer for the constructive assessment of our manuscript. The revised manuscript provides additional experimental evidence and clarifies the mechanism, numerical sensitivity, and computational limitations of the proposed approach. The specific modifications are detailed in our responses to Comments~R1.2--R1.8.
 \end{reply}
 
 \begin{point}
@@ -134,7 +138,8 @@ The role of curvature in clustering needs clarification. Edge weights affect onl
 \end{point}
 
 \begin{reply}
-% [TODO: Resposta R1.2]
+We thank the reviewer for this observation. Section~III-A has been extended with an ablation study comparing the proposed descriptor with constant, permuted, and uniformly distributed random scores. We have also reported the changes in the MST edge sets and resulting partitions, clarifying how the proposed reweighting influences cluster extraction through the MST topology.
+% [TODO R1.2 FINAL VALIDATION: Verify ablation results, Holm-adjusted p-values, MST edge-set differences, partition agreement, and explicit differences in selected cut edges.]
 \end{reply}
 
 \begin{point}
@@ -142,7 +147,8 @@ The result on synthetic data is missing. Figs.~1 and 2 show only normalized scor
 \end{point}
 
 \begin{reply}
-% [TODO: Resposta R1.3]
+We thank the reviewer for this observation. Section~III has been extended to report the clustering results on the four synthetic datasets. We have also explicitly discussed the limitation of the WCSS-based cluster-extraction criterion in recovering the two-moons partition, even when an appropriate cut is available in both minimum spanning trees.
+% [TODO R1.3 FINAL VALIDATION: Verify synthetic experimental results and complete the presentation of partitions and external validation indices.]
 \end{reply}
 
 \begin{point}
@@ -150,7 +156,8 @@ Several indices in Table~I are identical or nearly identical under the two dista
 \end{point}
 
 \begin{reply}
-% [TODO: Resposta R1.4]
+We thank the reviewer for this observation. Section~III-A has been extended with an analysis of the agreement between the MST edge sets and the resulting partitions, together with a characterization of the distribution of the normalized descriptor. We have also investigated the numerical sensitivity of the descriptor and its impact on the reproducibility of individual results and the aggregate statistical conclusions.
+% [TODO R1.4 FINAL VALIDATION: Reconcile the original results with those of the additional experiments, verify descriptor distributions, MST edge-set differences, partition agreement, AP_Colon_Prostate results, perturbation robustness, and statistical significance. Update Table I and related statistical results only after protocol validation.]
 \end{reply}
 
 \begin{point}
@@ -158,7 +165,8 @@ Many values in Table~III are identical across algorithms. For GLI, spectral clus
 \end{point}
 
 \begin{reply}
-% [TODO: Resposta R1.5]
+We thank the reviewer for this observation. Section~III-B has been extended with an analysis of partition agreement across clustering methods and the impact of ties on the Wilcoxon signed-rank tests. We have also compared different conventions for handling zero differences and investigated the influence of the UMAP-based representation on the statistical comparisons.
+% [TODO R1.5 FINAL VALIDATION: Verify partition agreement for the exact dataset--method pairs identified by the reviewer, including AP_Colon_Kidney; verify nonzero paired differences separately for each metric, Pratt and Wilcoxon conventions, Holm-adjusted p-values, UMAP-stratified results, UMAP version, k-means repetition protocol, and 11_Tumors preprocessing. Reconcile Table III and the statistical tables with the final experimental protocol.]
 \end{reply}
 
 \begin{point}
@@ -166,7 +174,8 @@ The cost of greedy edge removal needs empirical data. This stage costs $O(cn^2m)
 \end{point}
 
 \begin{reply}
-% [TODO: Resposta R1.6]
+We thank the reviewer for this observation. Section~III now includes an empirical comparison of runtime and peak memory for the five evaluated methods, together with an analysis of the computational cost of the individual stages of k-MST. The complexity analysis in Section~II has also been corrected, and the computational limitations discussed in the manuscript have been updated accordingly.
+% [TODO R1.6 FINAL VALIDATION: Verify runtime and peak-memory measurements, hardware and software configuration, per-dataset results, stage-wise decomposition, and k-means timing protocol. Complete the presentation of the per-dataset measurements.]
 \end{reply}
 
 \begin{point}
@@ -174,7 +183,7 @@ Equation~(7) is missing. In Section~II-2) on page~3, the relation $\mathrm{II}_i
 \end{point}
 
 \begin{reply}
-% [TODO: Resposta R1.7]
+We thank the reviewer for pointing out this omission. Equation~(7) has been restored in Section~II-A2 of the revised manuscript, and its consistency with the shape-operator definition and subsequent references has been verified.
 \end{reply}
 
 \begin{point}
@@ -182,10 +191,7 @@ The authors are encouraged to include the recent work about nonlinear data clust
 \end{point}
 
 \begin{reply}
-We thank the reviewer for this suggestion. We added the refered work to the discussion of computational limitations at the end of Section~III, where it points briefly how PLGB-FSC can reduce the cost of graph-based clustering, and how k-MST can adapt the same strategy. 
-
-\smallskip
-\noindent\textit{``Anchor-based methods such as PLGB-FSC [ref] avoid the full similarity matrix by linking each sample only to a small set of granular-ball centers that summarize groups of nearby samples, so that spectral clustering scales to large datasets. A similar strategy is possible for k-MST, but the descriptor would then have to be estimated from these centers rather than from individual local neighborhoods.''}
+We thank the reviewer for this suggestion. The recommended work has been incorporated into the discussion of computational limitations at the end of Section~III, highlighting its relevance to potential scalability improvements of k-MST.
 \end{reply}
 
 \reviewersection
@@ -195,13 +201,23 @@ The authors have satisfactorily addressed my main concerns. The revision clarifi
 \end{point}
 
 \begin{reply}
-% [TODO: Resposta ao Reviewer 2]
+We thank the reviewer for the constructive feedback throughout the review process, the positive assessment of our revisions, and the recommendation for acceptance.
 \end{reply}
 
 \section*{Summary of Main Revisions}
 
 \begin{enumerate}[label=(\roman*)]
-    \item % [TODO: Resumo das revisões realizadas]
+\item Extended the ablation study and clarified the influence of descriptor-based reweighting on MST topology and cluster extraction.
+
+\item Expanded the evaluation on synthetic datasets and explicitly discussed the limitations of the WCSS-based cluster-extraction criterion.
+
+\item Investigated numerical reproducibility, descriptor distribution, partition agreement, and robustness under numerical perturbations.
+
+\item Examined partition agreement across clustering methods, the treatment of ties in statistical tests, and the influence of UMAP preprocessing.
+
+\item Corrected the computational complexity analysis and incorporated empirical runtime and peak-memory comparisons.
+
+\item Restored Equation~(7) and incorporated the recommended related work into the discussion of computational scalability.
 \end{enumerate}
 
 \end{document}

@@ -225,10 +225,12 @@ Here each $U_j\in\mathbb{R}^m$ is a column eigenvector; squaring and $\cdot$ den
 \end{equation}
 
 Hence, $\mathcal{H}_i\in\mathbb{R}^{m\times m}$ serves as the second-form surrogate
+% <review-response revision="3" id="R1.7" part="missing-equation">
 \begin{equation}
-	\mathbb{II}_i \approx \mathcal{H}_i.
-	\label{eq:second_form}
+\revision{\mathbb{II}_i \approx \mathcal{H}_i.}
+\label{eq:second_form}
 \end{equation}
+% </review-response>
 
 No response variable, fitted coefficients, least-squares regression, or coefficient reshaping is used. Together, the first- and second-form surrogates define the local shape-operator approximation below.
 % </review-response>
@@ -326,35 +328,47 @@ The proposed method uses relative variations in the normalized descriptor as a r
 
 \subsubsection{Complexity analysis}
 
-The computational cost of the proposed curvature-aware framework is dominated by
+% <review-response revision="3" id="R1.6" part="complexity-overview">
+\removed{The computational cost of the proposed curvature-aware framework is dominated by
 the estimation of local geometric quantities, particularly the computation of
-the local shape operator at each data point.
+the local shape operator at each data point.} \revision{The computational cost of k-MST comprises several stages, whose relative contributions depend on the dataset characteristics and the requested number of clusters.}
+% </review-response>
 
 % <review-response id="R2.10" part="exact-nearest-neighbor-search">
 The procedure starts with the construction of a $k$-nearest neighbor ($k$-NN)
 graph in $\mathbb{R}^m$. All reported experiments use exact Euclidean nearest-neighbor search through the scikit-learn \texttt{kneighbors\_graph} and \texttt{NearestNeighbors} routines~\cite{scikit-learn}. The latter uses \texttt{algorithm='auto'}, which selects among exact brute-force, KD-tree, and ball-tree backends according to the data; it is not an approximate-neighbor option. Exact tree-based search can approach $O(nm\log n)$ in favorable low-dimensional settings, whereas brute-force search requires $O(n^2m)$ time. Approximate nearest-neighbor methods are mentioned only as a potential scalability extension and are not used in the experiments.
 % </review-response>
 
-For each data point $\vec{x}_i$, the algorithm processes its local neighborhood
-independently. Computing the local covariance matrix $\Sigma_i$ from $k$
+% <review-response revision="3" id="R1.6" part="curvature-complexity-correction">
+\removed{For each data point $\vec{x}_i$, the algorithm processes its local neighborhood
+independently.} \revision{Let $m'$ denote the working dimension used for descriptor estimation, with $m'=25$ when $m>50$ and $m'=m$ otherwise.}
+\removed{Computing the local covariance matrix $\Sigma_i$ from $k$
 neighbors requires $O(m^2 k)$ operations, while the eigendecomposition of
 $\Sigma_i$ and the subsequent construction of the Hessian-based estimator and
-shape operator incur a cost of $O(m^3)$. The extraction of scalar curvature
+shape operator incur a cost of $O(m^3)$.} \revision{For each data point, computing the local covariance matrix from $k$ neighbors requires $O((m')^2k)$ operations. The eigendecomposition and shape-operator matrix multiplication require $O((m')^3)$ operations.}
+\removed{The extraction of scalar curvature
 measures, such as the trace or determinant of the shape operator, has negligible
-cost in comparison.
+cost in comparison.} \revision{Since $H_i$ contains $p=m'(m'+1)/2$ columns, forming the Gram matrix $\mathcal{H}_i=H_iH_i^T$ requires $O((m')^2p)=O((m')^4)$ operations.}
 
-Assuming a logarithmic neighborhood size $k=\operatorname{round}(\log_2 n)$, which is standard in manifold learning, the overall complexity of the curvature estimation stage can
-be summarized as
+\removed{Assuming a logarithmic neighborhood size $k=\operatorname{round}(\log_2 n)$, which is standard in manifold learning, the overall complexity of the curvature estimation stage can
+be summarized as} \revision{After obtaining the working representation and the nearest neighbors, the local matrix computations for $k=\operatorname{round}(\log_2 n)$ have complexity}
 \begin{equation}
-	T(n) = O(n\,m^2\,\log n) + O(n\,m^3).
+    \begin{gathered}
+    \ifdefined\cleanversion\else
+    \text{\removed{$T(n) = O(n\,m^2\,\log n) + O(n\,m^3).$}}\\
+    \fi
+    \revision{T(n)=O(n(m')^2\log n)+O(n(m')^4).}
+    \end{gathered}
 \end{equation}
 
-This expression shows that the method scales nearly linearly with the number of
+\removed{This expression shows that the method scales nearly linearly with the number of
 samples $n$, up to logarithmic factors, while exhibiting a cubic dependence on
-the ambient dimensionality $m$. As a result, the approach is more sensitive to
+the ambient dimensionality $m$.} \revision{The local matrix computations therefore exhibit a quartic dependence on the working dimension.}
+\removed{As a result, the approach is more sensitive to
 high-dimensional feature spaces than to large datasets. In practice, this issue
 can be effectively mitigated by applying a preliminary dimensionality reduction
-step, such as Principal Component Analysis (PCA), before curvature estimation.
+step, such as Principal Component Analysis (PCA), before curvature estimation.} \revision{The internal PCA reduction limits this cost in high-dimensional datasets, although PCA and nearest-neighbor search introduce additional computational costs.}
+% </review-response>
 % <review-response id="R1.4" part="complexity-pca-scope">
 % <review-response id="R2.5" part="pca-cost-claim">
 
@@ -403,10 +417,13 @@ Throughout the method description, $k$ denotes the number of nearest neighbors u
 
 The first step of the proposed k-MST framework is the construction of a
 \emph{curvature-aware $k$-graph}, which jointly encodes local proximity and
-geometric complexity. Unlike standard $k$-nearest neighbor graphs that rely
+geometric complexity.
+% <review-response revision="3" id="R1.2" part="descriptor-edge-weighting">
+\removed{Unlike standard $k$-nearest neighbor graphs that rely
 exclusively on Euclidean distances, the proposed graph incorporates curvature
 information to penalize edges crossing cluster boundaries, traversing regions
-of rapid geometric variation, or connecting outliers.
+of rapid geometric variation, or connecting outliers.} \revision{Unlike standard $k$-nearest neighbor graphs that rely exclusively on Euclidean distances, the proposed graph incorporates local descriptor information to modulate edge weights, thereby influencing the topology of the resulting minimum spanning tree.}
+% </review-response>
 
 Let $X = \{\vec{x}_1, \ldots, \vec{x}_n\} \subset \mathbb{R}^m$ denote the input
 dataset and let $G = (V, E, w_E)$ be its associated $k$-NN graph, where
@@ -610,15 +627,23 @@ More specifically, the experimental implementation stores the current tree or fo
 Combining all stages, the total complexity of the k-MST algorithm is
 
 
+% <review-response revision="3" id="R1.6" part="overall-complexity-correction">
 \[
 \begin{aligned}
 T_{\text{k-MST}}(n)={}&
-\underbrace{O(nm^2\log n)+O(nm^3)}_{\text{local curvature estimation}}\\
+\underbrace{\begin{gathered}
+\ifdefined\cleanversion\else
+\text{\removed{$O(nm^2\log n)+O(nm^3)$}}\\
+\fi
+\revision{O(n(m')^2\log n)+O(n(m')^4)}
+\end{gathered}}_{\text{local curvature estimation}}\\
 &+\underbrace{O(n^2m)+O(n^2\log n)}_{\text{Euclidean MST connectivity backbone}}\\
 &+\underbrace{O(n\log^2 n)}_{\text{curvature-aware MST extraction}}\\
 &+\underbrace{O(cn^2m)}_{\text{greedy WCSS cluster extraction}}.
 \end{aligned}
 \]
+\revision{Here, $m'$ denotes the working dimension for descriptor estimation, whereas $m$ denotes the dimension used for graph construction and cluster extraction. The expression does not explicitly include the cost of internal PCA.}
+% </review-response>
 The underbraces identify the origin of each contribution. The first group corresponds to local curvature estimation; the second accounts for constructing the global Euclidean MST used to guarantee connectivity; the third is the MST extraction from the sparse curvature-aware graph; and the final group accounts for direct greedy WCSS extraction. Thus, the dominant term depends on the relative values of $n$, $m$, and $c$, and the current implementation is not almost linear in $n$.
 % Reviewer 2, Comment R2.5: present scalable alternatives only as unevaluated future work.
 % <review-response id="R2.5" part="complexity-future-work">
@@ -637,9 +662,13 @@ clustering performance were not evaluated in this work.
 
 The purpose of this section is to evaluate the clustering effectiveness
 of the proposed curvature-aware k-MST methodology through controlled experiments
-on real-world and synthetic data. The computational properties of the implemented
+on real-world and synthetic data.
+% <review-response revision="3" id="R1.6" part="experimental-scope-update">
+\removed{The computational properties of the implemented
 pipeline are characterized analytically in Section~II; no empirical runtime or
-peak-memory comparison among the evaluated methods is reported. All real-world
+peak-memory comparison among the evaluated methods is reported.} \revision{The computational properties of the implemented pipeline are characterized analytically in Section~II and empirically evaluated through runtime and peak-memory comparisons among the five evaluated methods.}
+% </review-response>
+All real-world
 datasets used in the experiments are publicly available at
 \url{www.openml.org}.
 % </review-response>
@@ -649,6 +678,10 @@ We organize this section in 2 different set of experiments: (i) an objective com
 % <review-response revision="2" id="R2.3" part="mfeat-karhunen-pca-random-state">
 % Reviewer 2: "The k-MST ARI for mfeat-karhunen is 0.6088 in Table II and 0.6641 in Table VI. Please explain any preprocessing, implementation or randomness differences that account for these values."
 For datasets with more than 50 features, PCA reduces the working representation to 25 components only for curvature estimation. When the automatic PCA solver selects randomized SVD, this projection is stochastic and may vary across runs; these differences can propagate through the curvature scores and edge weights to the final k-MST partitions. The $k$-sensitivity analysis holds the PCA realization fixed while varying $k$, thereby controlling this source of variation within that analysis.
+% </review-response>
+
+% <review-response revision="3" id="R1.3" part="synthetic-clustering-results">
+\revision{The clustering performance on the four synthetic datasets shown in Fig.~\ref{fig:descriptor_heatmaps} was evaluated using the original realization (seed 42) and 20 additional random realizations. The single-blob dataset requires no edge removal, while both Euclidean MST and k-MST recover the ground-truth partition on the two-blob dataset in all 21 realizations. Across the 20 additional realizations, the mean ARI values for Euclidean MST and k-MST are 0.957 and 0.959 for the anisotropic dataset, and 0.655 and 0.660 for the two-moons dataset, respectively. For the original two-moons realization, both trees admit a cut yielding perfect agreement with the ground-truth partition (ARI = 1.000). However, the WCSS criterion selects more compact partitions, yielding ARI values of 0.682 and 0.653, respectively. These results reveal a limitation of the adopted cluster-extraction criterion, which may fail to recover non-convex clusters even when an appropriate cut is available in the tree.}
 % </review-response>
 
 \subsection{Euclidean MST-based vs. k-MST clustering}
@@ -670,10 +703,34 @@ The reduced datasets in this experiment were sampled with scikit-learn's \texttt
 This first experimental set also provides a controlled ablation of the adopted curvature-aware factor. The Euclidean and curvature-aware pipelines use the same samples, standardized representation, neighborhood size, graph topology, Euclidean MST connectivity backbone, requested number of clusters, and WCSS extraction criterion. Their only methodological difference is whether the graph edges retain their Euclidean weights or are reweighted by the normalized endpoint descriptors. The paired results therefore isolate the aggregate contribution of the adopted curvature-aware reweighting relative to the Euclidean baseline.
 % </review-response>
 
+% <review-response revision="3" id="R1.2" part="descriptor-ablation">
+\revision{In an additional ablation analysis separate from the original comparison in Table~\ref{tab:results1}, we compared k-MST with three reweighting controls across the 35 datasets: constant positive scores, which are equivalent to Euclidean edge weighting; randomly permuted descriptor scores, which preserve their empirical distribution while disrupting their association with individual samples; and uniformly distributed random scores in $[0,1]$. The two randomized controls were evaluated using 20 random seeds each. The mean ARI improvements over Euclidean MST were 0.043, 0.012, and 0.003 for the original, permuted, and uniform descriptors, respectively. The original descriptor significantly outperformed all three controls across the four evaluation indices (Holm-adjusted $p\leq0.046$), whereas neither randomized control showed a statistically significant improvement over constant weighting.}
+% </review-response>
+
+% <review-response revision="3" id="R1.2" part="mst-topology-and-partitions">
+\revision{The proposed reweighting modified the MST edge set in 34 of the 35 datasets and the resulting partition in 33 datasets. These results indicate that the association between the descriptor values and their corresponding samples contributes to clustering performance beyond the evaluated arbitrary reweighting controls. The contribution is mediated by changes in the MST topology and the resulting candidate partitions, rather than by a direct modification of the WCSS cluster-extraction criterion.}
+% </review-response>
+
+% <review-response revision="3" id="R1.4" part="mst-and-partition-agreement">
+\revision{An additional experimental analysis revealed different mechanisms underlying identical or nearly identical clustering scores. For digits, the Euclidean and curvature-aware MSTs were identical. For AP\_Uterus\_Kidney, 1.3\% of the tree edges changed, but the resulting partitions were identical. For led7, only 0.6\% of the edges changed, yielding an ARI of 0.998 between the two partitions. For AP\_Colon\_Prostate, 4.5\% of the edges changed, and the ARI between partitions was 0.987. For AP\_Colon\_Prostate, the original ARI tie (0.9103 for both methods) disappeared in the additional execution, with k-MST achieving 0.9227. However, the original Euclidean MST scores were recovered by k-MST in nine of the twenty numerically perturbed replicates. These observations distinguish unchanged tree topology from unchanged or nearly identical partitions despite topological modifications.}
+% </review-response>
+
+% <review-response revision="3" id="R1.4" part="normalized-descriptor-distribution">
+\revision{Although min--max normalization maps nonconstant descriptor values to $[0,1]$, their distribution may be highly concentrated. Across the 35 datasets, the median proportion of samples with normalized scores below 0.01 or above 0.99 was 96\%, and the median interquartile range was $10^{-4}$. For led7 and digits, 99.9\% and 99.8\% of the normalized scores exceeded 0.99, respectively. Such concentration can limit the effect of reweighting on MST topology, although its consequences also depend on the relative ordering of candidate edge weights.}
+% </review-response>
+
+% <review-response revision="3" id="R1.4" part="perturbation-robustness">
+\revision{To investigate numerical reproducibility, we repeated the first experimental set using full-SVD PCA and single-threaded BLAS execution. The Euclidean MST scores remained unchanged, whereas k-MST scores changed in 16 of the 35 datasets. The mean ARI improvement over Euclidean MST decreased from 0.0477 in the original execution to 0.0428 in the additional execution, while remaining statistically significant across all four evaluation indices. In 20 additional replicates involving multiplicative input perturbations of the form $1+10^{-12}\epsilon$, with $\epsilon\sim\mathcal{N}(0,1)$, all four indices remained significant after Holm correction in 19 replicates. In the remaining replicate, only FM exceeded the significance threshold ($p=0.055$). These results distinguish the numerical sensitivity of individual clustering outcomes from the robustness of the aggregate statistical conclusions under the evaluated perturbations.}
+% </review-response>
+
 
 
 % <review-response id="R2.3" part="repetition-protocol">
-Conditional on a fixed realized dataset representation—including the internal PCA projection used for curvature estimation when applicable—and fixed neighborhood size and target number of clusters, both MST pipelines in this first experiment are deterministic. Repeating MST construction and cluster extraction with those same inputs therefore reproduces the same partition. If the PCA projection is recomputed using randomized SVD, however, it may vary across runs and change the k-MST curvature scores, edge weights, and partition. In the second experiment, k-means was the explicitly repeated stochastic method and its reported score for each dataset is the average over 100 independent initializations. The other methods were evaluated once under the fixed protocol described below. Consequently, the inferential analyses use datasets as paired blocks and assess whether the observed performance differences are systematic across the benchmark collections.
+% <review-response revision="3" id="R1.4" part="numerical-reproducibility">
+\removed{Conditional on a fixed realized dataset representation—including the internal PCA projection used for curvature estimation when applicable—and fixed neighborhood size and target number of clusters, both MST pipelines in this first experiment are deterministic.} \revision{Controlling the PCA solver and the number of BLAS threads did not eliminate the observed numerical variability.}
+\removed{Repeating MST construction and cluster extraction with those same inputs therefore reproduces the same partition.} \revision{The k-MST descriptor may exhibit numerical sensitivity near repeated covariance eigenvalues, so identical dataset representations do not necessarily guarantee identical results across numerical environments.}
+% </review-response>
+If the PCA projection is recomputed using randomized SVD, however, it may vary across runs and change the k-MST curvature scores, edge weights, and partition. In the second experiment, k-means was the explicitly repeated stochastic method and its reported score for each dataset is the average over 100 independent initializations. The other methods were evaluated once under the fixed protocol described below. Consequently, the inferential analyses use datasets as paired blocks and assess whether the observed performance differences are systematic across the benchmark collections.
 % </review-response>
 
 
@@ -1140,6 +1197,24 @@ A Friedman test across the four methods rejects equality of their performance di
 At the 5\% level, k-MST significantly outperforms HDBSCAN and k-means for all four indices. Relative to spectral clustering, the differences are significant for ARI, AMI, and FM, whereas the VM comparison does not reach significance after correction ($p=0.0538$). Strong individual results occur on datasets such as SRBCT, AP\_Prostate\_Kidney, coil-20, cnae-9, zoo, and page-blocks. Therefore, the updated evidence supports a statistically significant aggregate improvement rather than universal superiority on every dataset and metric.
 % </review-response>
 
+% <review-response revision="3" id="R1.5" part="cross-method-partition-agreement">
+\revision{To investigate identical evaluation scores across clustering methods, we directly compared the resulting partitions in an additional analysis separate from the original experiments reported in Table~\ref{tab:results2}. Exact partition agreement (ARI = 1) was observed between k-MST and spectral clustering on GLI, AP\_Colon\_Prostate, AP\_Prostate\_Kidney, and AP\_Uterus\_Kidney; between k-MST and HDBSCAN on AP\_Colon\_Prostate; and between k-MST and k-means on AP\_Breast\_Kidney. For AP\_Breast\_Kidney, all 100 k-means executions in this additional analysis yielded the same partition as k-MST. These findings confirm that the identified ties correspond to equivalent cluster assignments rather than merely coinciding evaluation scores.}
+% </review-response>
+
+% <review-response revision="3" id="R1.5" part="wilcoxon-zero-differences">
+\revision{In this additional analysis, the identified ties reduced the number of nonzero paired differences from 32 to 28 for spectral clustering and to 31 for both HDBSCAN and k-means. We assessed the sensitivity of the statistical conclusions to the treatment of zero differences by comparing Pratt's convention with the conventional Wilcoxon procedure, which discards zero differences. Under both conventions, all Holm-adjusted $p$-values remained below 0.001. Thus, the aggregate conclusions of this additional analysis were not altered by the evaluated zero-difference handling conventions.}
+% </review-response>
+
+% <review-response revision="3" id="R1.5" part="umap-stratified-analysis">
+\revision{The additional experiments also revealed sensitivity to the realized UMAP embeddings. Unlike the original experimental protocol, this additional analysis also applied UMAP with 100 components to the 11\_Tumors dataset. To investigate this dependence, we conducted separate statistical analyses for datasets with and without UMAP preprocessing. Across the 18 datasets without UMAP, k-MST significantly outperformed each baseline on all four evaluation indices (Holm-adjusted $p\leq0.008$). Across the 14 datasets with UMAP, the comparison against spectral clustering reached statistical significance only for ARI ($p=0.024$), but not for AMI ($p=0.060$), FM ($p=0.137$), or VM ($p=0.060$). These observations indicate that the comparative performance against spectral clustering should be interpreted in relation to the adopted data representation.}
+% </review-response>
+
+% <review-response revision="3" id="R1.6" part="runtime-memory-benchmark">
+\revision{We evaluated the runtime and peak memory of the five methods on the 32 datasets of the second experimental set. Each dataset--method pair was executed in a separate process, excluding the shared preprocessing costs. The median runtimes were 14.2~s for k-MST, 13.8~s for Euclidean MST, 0.11~s for spectral clustering, 0.05~s for HDBSCAN, and 0.008~s for a single k-means execution. The median paired runtime ratio between k-MST and Euclidean MST was 1.16. The longest k-MST execution required 578~s on the letter dataset.}
+
+\revision{The greedy cluster-extraction stage accounted for a median of 67\% of the k-MST runtime, whereas descriptor estimation accounted for 12.6\%. Peak memory, measured as the maximum resident set size during execution minus the resident set size after data loading, exhibited quadratic growth for both MST-based methods due to the dense Euclidean connectivity backbone. The observed peak memory increase reached approximately 7.9~GB for 5,500 samples, while the other evaluated methods did not exceed 30~MB. These results identify greedy cluster extraction and dense backbone construction as important computational bottlenecks of the current implementation.}
+% </review-response>
+
 Despite its competitive performance across a wide range of datasets, the proposed k-MST clustering method presents some limitations that should be acknowledged. % <review-response id="R2.5" part="sensitivity-limitation">
 
 First, the method depends on the neighborhood parameter $k$, which controls both graph connectivity and the size of the local patches used by the geometric descriptor. The experiments use the fixed data-adaptive rule $k=\operatorname{round}(\log_2 n)$ without dataset-specific tuning, improving reproducibility and avoiding selection based on external labels. This rule provides a common protocol across datasets, although neighborhood-scale effects may remain relevant for data with strongly heterogeneous densities or overlapping structures.
@@ -1154,9 +1229,9 @@ uses a complete-distance representation, requiring $O(n^2m)$ time and
 $O(n^2)$ memory, while the direct greedy cluster-extraction stage requires
 $O(cn^2m)$ time. Consequently, the present experiments do not establish runtime
 or memory superiority over spectral clustering or the other evaluated baselines. 
-%<review-response review=3 id="R1.8">
+% <review-response revision="3" id="R1.8" part="related-work-plgb-fsc">
 \revision{Anchor-based methods such as PLGB-FSC~\cite{PLGBFSC2026} avoid the full similarity matrix by linking each sample only to a small set of granular-ball centers that summarize groups of nearby samples, so that spectral clustering scales to large datasets. A similar strategy is possible for k-MST, but the descriptor would then have to be estimated from these centers rather than from individual local neighborhoods.}
-%<review-response>
+% </review-response>
 More scalable backbone construction, approximate nearest-neighbor search, and
 optimized extraction strategies remain directions for future work.
 % </review-response>
@@ -1175,7 +1250,10 @@ For the interested reader, the Python implementation used to generate all the re
 % <review-response id="R2.5" part="conclusion-qualification">
 
 
-We introduced k-MST, which reweights sample-level graph edges using a local shape-operator-inspired score and extracts clusters by cutting the resulting tree. Although the augmented candidate graph has $O(nk)$ edges, the implementation constructs its Euclidean backbone from a dense complete-distance representation. Runtime and peak-memory comparisons were not performed.
+We introduced k-MST, which reweights sample-level graph edges using a local shape-operator-inspired score and extracts clusters by cutting the resulting tree. Although the augmented candidate graph has $O(nk)$ edges, the implementation constructs its Euclidean backbone from a dense complete-distance representation.
+% <review-response revision="3" id="R1.6" part="conclusion-computational-limitations">
+\removed{Runtime and peak-memory comparisons were not performed.} \revision{The empirical runtime and peak-memory comparisons identify greedy cluster extraction and dense backbone construction as important computational limitations of the current implementation.}
+% </review-response>
 % </review-response>
 
 % <page-reduction id="PR.CONCLUSION.2" item="statistical-summary" action="condense" reason="reduce-page-count">
@@ -1190,7 +1268,11 @@ The sensitivity analyses further show that the reference rule $k_0=\operatorname
 % <page-reduction id="PR.CONCLUSION.1" item="limitations-and-future-work" action="condense" reason="reduce-page-count">
 
 
-Future work should develop automatic selection of $k$ and assess stability under broader seed and data perturbations. Because the implementation materializes a dense complete-distance graph for the Euclidean backbone and runtime and peak memory were not measured, end-to-end efficiency remains unevaluated; approximate-neighbor construction and optimized extraction merit study. Other directions include constrained or semi-supervised clustering, learned representations, and theoretical analysis of consistency and robustness.
+Future work should develop automatic selection of $k$ and assess stability under broader seed and data perturbations.
+% <review-response revision="3" id="R1.6" part="conclusion-computational-future-work">
+\removed{Because the implementation materializes a dense complete-distance graph for the Euclidean backbone and runtime and peak memory were not measured, end-to-end efficiency remains unevaluated; approximate-neighbor construction and optimized extraction merit study.} \revision{The empirical computational analysis motivates further investigation of memory-efficient backbone construction, approximate nearest-neighbor search, and optimized cluster-extraction strategies.}
+% </review-response>
+Other directions include constrained or semi-supervised clustering, learned representations, and theoretical analysis of consistency and robustness.
 % </page-reduction>
 
 
