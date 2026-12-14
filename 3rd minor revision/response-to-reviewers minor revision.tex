@@ -147,8 +147,9 @@ The result on synthetic data is missing. Figs.~1 and 2 show only normalized scor
 \end{point}
 
 \begin{reply}
-We thank the reviewer for this observation. Section~III has been extended to report the clustering results on the four synthetic datasets. We have also explicitly discussed the limitation of the WCSS-based cluster-extraction criterion in recovering the two-moons partition, even when an appropriate cut is available in both minimum spanning trees.
-% [TODO R1.3 FINAL VALIDATION: Verify synthetic experimental results and complete the presentation of partitions and external validation indices.]
+% <review-response revision="3" id="R1.3" part="synthetic-clustering-reply">
+We thank the reviewer for this observation. Section~III now reports mean ARI, AMI, FM, and VM for Euclidean MST and k-MST over 21 realizations of each of the four synthetic datasets. The complete partitions for all four synthetic datasets are available in the \href{https://github.com/rodpmendes/k-mst}{public k-MST repository}. On Two Moons, neither method recovered the true classes exactly using WCSS in any realization. For seed 42, both trees contained a cut that recovered the classes perfectly, illustrating the limitation of the WCSS extraction criterion. We used the true labels to identify the best-ARI cut solely for this diagnostic analysis and left the original algorithm unchanged.
+% </review-response>
 \end{reply}
 
 \begin{point}

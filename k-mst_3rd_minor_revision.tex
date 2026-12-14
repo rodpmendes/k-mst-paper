@@ -681,7 +681,30 @@ For datasets with more than 50 features, PCA reduces the working representation 
 % </review-response>
 
 % <review-response revision="3" id="R1.3" part="synthetic-clustering-results">
-\revision{The clustering performance on the four synthetic datasets shown in Fig.~\ref{fig:descriptor_heatmaps} was evaluated using the original realization (seed 42) and 20 additional random realizations. The single-blob dataset requires no edge removal, while both Euclidean MST and k-MST recover the ground-truth partition on the two-blob dataset in all 21 realizations. Across the 20 additional realizations, the mean ARI values for Euclidean MST and k-MST are 0.957 and 0.959 for the anisotropic dataset, and 0.655 and 0.660 for the two-moons dataset, respectively. For the original two-moons realization, both trees admit a cut yielding perfect agreement with the ground-truth partition (ARI = 1.000). However, the WCSS criterion selects more compact partitions, yielding ARI values of 0.682 and 0.653, respectively. These results reveal a limitation of the adopted cluster-extraction criterion, which may fail to recover non-convex clusters even when an appropriate cut is available in the tree.}
+\revision{For each synthetic dataset in Fig.~\ref{fig:descriptor_heatmaps}, we averaged each index over 21 realizations (original seed 42 and seeds 0--19). Each pair below reports Euclidean MST / k-MST.}
+\par\smallskip
+\noindent\revision{\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Dataset & ARI & AMI & FM & VM \\
+\midrule
+Gaussian Blob & 1.0000/1.0000 & 1.0000/1.0000 & 1.0000/1.0000 & 1.0000/1.0000 \\
+Two Blobs & 1.0000/1.0000 & 1.0000/1.0000 & 1.0000/1.0000 & 1.0000/1.0000 \\
+Anisotropic & 0.9574/0.9589 & 0.9205/0.9246 & 0.9787/0.9794 & 0.9206/0.9247 \\
+Two Moons & 0.6567/0.6595 & 0.6305/0.6328 & 0.8314/0.8327 & 0.6308/0.6331 \\
+\bottomrule
+\end{tabular}}}
+\par\smallskip
+\revision{Gaussian Blob has one class and requires no cut. Both methods recovered the Two Blobs classes in all 21 realizations. Two-sided paired Wilcoxon signed-rank tests detected no significant differences on Anisotropic or Two Moons.}
+
+\revision{On Two Moons, neither method recovered the classes exactly in any realization using WCSS. Yet the best available single cut attained mean ARIs of 0.9989 and 0.9983 (minima 0.9960 and 0.9920) for Euclidean MST and k-MST, respectively. We used true labels to identify this best-ARI cut solely for diagnosis, leaving the algorithm unchanged. Figure~\ref{fig:two-moons-cuts} shows how WCSS can miss an exact partition even when both trees admit it.}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/two_moons_cut_analysis_compact.pdf}
+\caption{\revision{Two Moons (seed 42). Colors show the WCSS-selected partitions. Red marks the selected cut and green the supervised best-ARI cut. Both trees admit a cut with ARI $=1.000$ and CH $=838$, but WCSS favors higher CH values (1110 for Euclidean MST and 1109 for k-MST).}}
+\label{fig:two-moons-cuts}
+\end{figure}
 % </review-response>
 
 \subsection{Euclidean MST-based vs. k-MST clustering}
