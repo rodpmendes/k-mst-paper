@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{fullpage}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{hidelinks}
+
+\newcounter{reviewer}
+\newcounter{point}[reviewer]
+\newcounter{suggestion}[reviewer]
+\renewcommand{\thereviewer}{\arabic{reviewer}}
+\renewcommand{\thepoint}{R\thereviewer.\arabic{point}}
+\renewcommand{\thesuggestion}{R\thereviewer.S\arabic{suggestion}}
+
+\newcommand{\reviewersection}{
+    \stepcounter{reviewer}
+    \bigskip
+    \hrule
+    \section*{Reviewer \thereviewer}
+}
+
+\newenvironment{point}
+{
+    \refstepcounter{point}
+    \bigskip
+    \noindent
+    \textbf{Comment~\thepoint.}~\itshape
+}
+{
+    \par
+}
+
+\newenvironment{suggestion}
+{
+    \refstepcounter{suggestion}
+    \bigskip
+    \noindent
+    \textbf{Suggestion~\thesuggestion.}~\itshape
+}
+{
+    \par
+}
+
+\newenvironment{reply}
+{
+    \medskip
+    \noindent
+    \textbf{\textcolor{blue}{Response:}}~
+    \color{blue}
+}
+{
+    \par
+    \medskip
+    \color{black}
+}
+
+\newenvironment{editorcomment}
+{
+    \bigskip
+    \noindent
+    \textbf{Associate Editor Comment.}~\itshape
+}
+{
+    \par
+}
+
+\newenvironment{editorreply}
+{
+    \medskip
+    \noindent
+    \textbf{\textcolor{blue}{Response:}}~
+    \color{blue}
+}
+{
+    \par
+    \medskip
+    \color{black}
+}
+
+\title{Response to Reviewers}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\vspace{-1cm}
+
+\noindent
+\textbf{Manuscript Number:} TPAMI-2026-01-0103.R2\\
+\textbf{Manuscript Title:} Shape operator based minimum spanning tree clustering for nonlinear data\\
+\textbf{Journal:} IEEE Transactions on Pattern Analysis and Machine Intelligence\\
+\textbf{Manuscript Type:} Regular\\
+\textbf{Revision:} Minor revision\\
+
+\vspace{0.5cm}
+\noindent
+Dear Editor-in-Chief, Associate Editor, and Reviewers,
+
+\noindent
+We sincerely thank the Associate Editor and the reviewers for their careful evaluation of our manuscript and their constructive feedback throughout the review process.
+
+In this revision, we have expanded the experimental evaluation, clarified the role and limitations of the proposed descriptor, investigated numerical reproducibility, and revised the computational complexity analysis. We have also addressed the remaining presentation and bibliographic issues.
+
+The following sections provide our point-by-point responses and identify the corresponding modifications in the revised manuscript. Additions are highlighted in blue, while removed or replaced text is indicated in red with strikethrough.
+
+\vspace{0.5cm}
+\noindent
+Sincerely,\\
+The Authors
+
+\section*{Associate Editor Comment}
+
+\begin{editorcomment}
+Based on two qualified reviews, this paper should be revised accordingly.
+\end{editorcomment}
+
+\begin{editorreply}
+We thank the Associate Editor for overseeing the review process and providing us with the opportunity to further improve our manuscript. We have revised the manuscript in response to the reviewers' comments, as detailed in the following point-by-point responses.
+\end{editorreply}
+
+\reviewersection
+
+\begin{point}
+It should be pointed out that the paper still has the following shortcomings in mechanistic interpretation and experimental support, and is recommended for further improvements:
+\end{point}
+
+\begin{reply}
+We thank the reviewer for the constructive assessment of our manuscript. The revised manuscript provides additional experimental evidence and clarifies the mechanism, numerical sensitivity, and computational limitations of the proposed approach. The specific modifications are detailed in our responses to Comments~R1.2--R1.8.
+\end{reply}
+
+\begin{point}
+The role of curvature in clustering needs clarification. Edge weights affect only the MST topology while WCSS ignores them, and the score is a surrogate descriptor, so how curvature improves clustering remains unverifiable. Please report the changes in the MST edge set and cut positions induced by reweighting, and add ablations replacing $\widetilde{K}_i$ by constant or random weights.
+\end{point}
+
+\begin{reply}
+% <review-response revision="3" id="R1.2" part="reply">
+We thank the reviewer. Section~III-A now explains how reweighting changes the partitions available to WCSS. Across 35 datasets, the original descriptor changed the Euclidean MST edge set in all 35 cases and the selected cut set in 29. The median percentages of Euclidean MST edges and selected cuts replaced were 4.55\% and 71.43\%, respectively.
+
+% <editorial-adjustment id="EA.REPLY.R1.2">
+In this separate ablation, mean ARI was 0.4136 with the original descriptor, 0.3707 with constant scores (0.5), 0.3794 with permuted scores, and 0.3707 with uniform random scores. We averaged each randomized control over 20 seeds per dataset. All 12 comparisons favored the original descriptor across ARI, AMI, FM, and VM (paired two-sided Wilcoxon tests, Holm-adjusted $p<0.01$). The permutation control preserves the score distribution, so the results support a contribution from how scores are assigned to samples.
+% </editorial-adjustment>
+% </review-response>
+\end{reply}
+
+\begin{point}
+The result on synthetic data is missing. Figs.~1 and 2 show only normalized scores and boundary points and explicitly display no clustering assignments. Please report partitions and indices of k-MST versus the Euclidean MST on Two moons and the other three 2D sets; if WCSS prevents a correct cut on Two moons, this should be reported explicitly.
+\end{point}
+
+\begin{reply}
+% <review-response revision="3" id="R1.3" part="synthetic-clustering-reply">
+We thank the reviewer for this observation. Section~III now reports mean ARI, AMI, FM, and VM for Euclidean MST and k-MST over 21 realizations of each of the four synthetic datasets. The complete partitions for all four synthetic datasets are available in the public k-MST repository. On Two Moons, neither method recovered the true classes exactly using WCSS in any realization. For seed 42, both trees contained a cut that recovered the classes perfectly, illustrating the limitation of the WCSS extraction criterion. We used the true labels to identify the best-ARI cut solely for this diagnostic analysis and left the original algorithm unchanged.
+% </review-response>
+\end{reply}
+
+\begin{point}
+Several indices in Table~I are identical or nearly identical under the two distances. For AP Colon Prostate the four indices coincide exactly (0.9103, 0.8133, 0.9717, 0.8138), for led7 all differences are at most 0.0002, and several other datasets differ only at the 0.001 level. Please clarify whether the same partition is recovered by both constructions or the score degenerates so that the MST remains unchanged, and report the range of $\widetilde{K}_i$.
+\end{point}
+
+\begin{reply}
+% <review-response revision="3" id="R1.4" part="reply">
+We thank the reviewer. Section~III-A now distinguishes tree and partition agreement. In the ablation, all 35 MST edge sets changed, but AP\_Colon\_Prostate retained the same partition despite 7 of 354 edges changing (1.98\%). On led7, 18 of 3,199 MST edges and 2 of 9 cuts changed. The partitions were nearly identical (ARI between partitions: 0.9979). These comparisons refer to the new run.
+
+% <editorial-adjustment id="EA.REPLY.R1.4">
+Nonconstant normalized scores span $[0,1]$. In the descriptor analysis, the median fraction below 0.01 or above 0.99 was 97.03\%, and 99.94\% of led7 scores exceeded 0.99. In a separate sensitivity analysis on AP\_Colon\_Prostate, all 22 trees (Euclidean MST, unperturbed k-MST, and 20 perturbed k-MSTs) shared the same selected cut edge. The 20 perturbed runs split evenly between class-label ARIs of 0.9103 and 0.9227.
+% </editorial-adjustment>
+% </review-response>
+\end{reply}
+
+\begin{point}
+Many values in Table~III are identical across algorithms. For GLI, spectral clustering and k-MST give the same four indices (0.1793, 0.1541, 0.0265, 0.1793); for AP Colon Prostate the ARI is 0.9352 for spectral clustering, HDBSCAN, and k-MST; for AP Breast Kidney and AP Colon Kidney, spectral clustering, k-means, and k-MST share the ARI values 0.8470 and 0.8654. Please verify whether these rows correspond to identical partitions and consider how ties affect the effective sample size of the Wilcoxon tests.
+\end{point}
+
+\begin{reply}
+We thank the reviewer. Section~III-B reports 28, 31, and 30 nonzero differences per index against spectral clustering, HDBSCAN, and k-means, respectively, using the published Table~III values. Pratt's and conventional Wilcoxon procedures preserved the original conclusions. In a new run, the counts were 29, 31, and 30 (tolerance $10^{-14}$), with all 12 comparisons significant under both conventions (Holm-adjusted $p\leq0.00172$). We report UMAP-stratified results separately.
+
+In the new targeted run, spectral clustering matched k-MST exactly on GLI and AP\_Colon\_Prostate, as did HDBSCAN on AP\_Colon\_Prostate. On AP\_Breast\_Kidney and AP\_Colon\_Kidney, all 100 k-means runs per dataset matched k-MST exactly. Spectral clustering yielded between-partition ARIs of 0.8840 and 0.0157 against k-MST, respectively. These findings do not establish partition identity in the original experiments.
+\end{reply}
+
+\begin{point}
+The cost of greedy edge removal needs empirical data. This stage costs $O(cn^2m)$, and the manuscript states that no runtime or peak-memory comparison is reported. Please report the total runtime and peak memory of the five methods for each dataset, decomposed into curvature estimation, MST extraction, and cluster extraction.
+\end{point}
+
+\begin{reply}
+% <review-response revision="3" id="R1.6" part="runtime-memory-reply">
+We thank the reviewer for this suggestion. Section~II corrects the complexity analysis. Section~III reports runtimes for all five methods on both benchmarks (35 and 32 datasets) and shows that greedy extraction accounted for a median of 75.28\% and 73.21\% of k-MST runtime, respectively. We summed the relevant MST stage times after excluding shared preprocessing. We sampled RSS every 10~ms for the entire process without isolating methods. These observations cannot establish method-specific or incremental memory peaks. Other experiments ran concurrently during the second benchmark. The main k-MST repository provides runtimes by dataset, method, and stage, along with process-level RSS measurements. The repository has also been updated with detailed documentation of the experimental protocols, implementation, execution instructions, archived results, and reproducibility limitations.
+% </review-response>
+\end{reply}
+
+\begin{point}
+Equation~(7) is missing. In Section~II-2) on page~3, the relation $\mathrm{II}_i \approx H_i$ is given only in running text after (6), and the number (7) appears without any displayed formula, which appears to be a typesetting omission. Please supply the complete equation at (7) and verify its consistency with the shape-operator definition and subsequent references.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for pointing out this omission. Equation~(7) has been restored in Section~II-A2 of the revised manuscript, and its consistency with the shape-operator definition and subsequent references has been verified.
+\end{reply}
+
+\begin{point}
+The authors are encouraged to include the recent work about nonlinear data clustering methods, for example ``Fast Spectral Clustering via Pseudo-label-Based Granular-ball Division for Large-scale Data'' (IEEE TKDE, 2026, 38(5): 2807--2817, doi:10.1109/TKDE.2026.3672824).
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this suggestion. The recommended work has been incorporated into the discussion of computational limitations at the end of Section~III, highlighting its relevance to potential scalability improvements of k-MST.
+\end{reply}
+
+\reviewersection
+
+\begin{point}
+The authors have satisfactorily addressed my main concerns. The revision clarifies the descriptor's eigenbasis and dimensional-parity dependence, corrects the visualization, qualifies the computational claims, and adds neighborhood-sensitivity and repeated-subsampling analyses. The method is now more appropriately presented as an empirical graph-reweighting approach with explicit limitations. I recommend acceptance.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for the constructive feedback throughout the review process, the positive assessment of our revisions, and the recommendation for acceptance.
+\end{reply}
+
+\section*{Summary of Main Revisions}
+
+\begin{enumerate}[label=(\roman*)]
+\item Extended the ablation study and clarified the influence of descriptor-based reweighting on MST topology and cluster extraction.
+
+\item Expanded the evaluation on synthetic datasets and explicitly discussed the limitations of the WCSS-based cluster-extraction criterion.
+
+\item Investigated descriptor distribution, partition agreement, and numerical sensitivity under input perturbations.
+
+\item Examined partition agreement across clustering methods, the treatment of ties in statistical tests, and UMAP-stratified comparisons.
+
+\item Corrected the computational complexity analysis and incorporated empirical runtime comparisons and process-level RSS measurements.
+
+\item Restored Equation~(7) and incorporated the recommended related work into the discussion of computational scalability.
+
+\item Updated the public repository with the additional experimental implementations, archived results, and comprehensive documentation to facilitate reproducibility.
+\end{enumerate}
+
+\end{document}
