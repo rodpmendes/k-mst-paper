@@ -677,21 +677,20 @@ We organize this section in 2 different set of experiments: (i) an objective com
 
 % <review-response revision="2" id="R2.3" part="mfeat-karhunen-pca-random-state">
 % Reviewer 2: "The k-MST ARI for mfeat-karhunen is 0.6088 in Table II and 0.6641 in Table VI. Please explain any preprocessing, implementation or randomness differences that account for these values."
-For datasets with more than 50 features, PCA reduces the working representation to 25 components only for curvature estimation. When the automatic PCA solver selects randomized SVD, this projection is stochastic and may vary across runs; these differences can propagate through the curvature scores and edge weights to the final k-MST partitions. The $k$-sensitivity analysis holds the PCA realization fixed while varying $k$, thereby controlling this source of variation within that analysis.
+For datasets with more than 50 features, PCA reduces the working representation to 25 components only for curvature estimation. When the automatic PCA solver selects randomized SVD, this projection is stochastic and may vary across runs. These differences can propagate through the curvature scores and edge weights to the final k-MST partitions. The $k$-sensitivity analysis holds the PCA realization fixed while varying $k$, thereby controlling this source of variation within that analysis.
 % </review-response>
 
 % <review-response revision="3" id="R1.3" part="synthetic-clustering-results">
-\revision{For each synthetic dataset in Fig.~\ref{fig:descriptor_heatmaps}, we averaged each index over 21 realizations (original seed 42 and seeds 0--19). Each pair below reports Euclidean MST / k-MST.}
-\par\smallskip
+\revision{For each synthetic dataset in Fig.~\ref{fig:descriptor_heatmaps}, we averaged each index over 21 realizations (seeds 42 and 0--19). In the left and right columns below, we report Euclidean MST and $k$-MST, respectively, with best results in bold.}
 \noindent\revision{\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}l cc cc cc cc@{}}
 \toprule
-Dataset & ARI & AMI & FM & VM \\
-\midrule
-Gaussian Blob & 1.0000/1.0000 & 1.0000/1.0000 & 1.0000/1.0000 & 1.0000/1.0000 \\
-Two Blobs & 1.0000/1.0000 & 1.0000/1.0000 & 1.0000/1.0000 & 1.0000/1.0000 \\
-Anisotropic & 0.9574/0.9589 & 0.9205/0.9246 & 0.9787/0.9794 & 0.9206/0.9247 \\
-Two Moons & 0.6567/0.6595 & 0.6305/0.6328 & 0.8314/0.8327 & 0.6308/0.6331 \\
+Dataset & \multicolumn{2}{c}{ARI} & \multicolumn{2}{c}{AMI} & \multicolumn{2}{c}{FM} & \multicolumn{2}{c}{VM} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(l){8-9}
+Gaussian Blob & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 \\
+Two Blobs     & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 \\
+Anisotropic   & 0.9574 & \textbf{0.9589} & 0.9205 & \textbf{0.9246} & 0.9787 & \textbf{0.9794} & 0.9206 & \textbf{0.9247} \\
+Two Moons     & 0.6567 & \textbf{0.6595} & 0.6305 & \textbf{0.6328} & 0.8314 & \textbf{0.8327} & 0.6308 & \textbf{0.6331} \\
 \bottomrule
 \end{tabular}}}
 \par\smallskip
@@ -726,15 +725,16 @@ The reduced datasets in this experiment were sampled with scikit-learn's \texttt
 This first experimental set also provides a controlled ablation of the adopted curvature-aware factor. The Euclidean and curvature-aware pipelines use the same samples, standardized representation, neighborhood size, graph topology, Euclidean MST connectivity backbone, requested number of clusters, and WCSS extraction criterion. Their only methodological difference is whether the graph edges retain their Euclidean weights or are reweighted by the normalized endpoint descriptors. The paired results therefore isolate the aggregate contribution of the adopted curvature-aware reweighting relative to the Euclidean baseline.
 % </review-response>
 
+\textcolor{orange}
+{\textbf{Sugestão:} To isolate the contribution of the learned descriptors, we conducted an ablation study using three synthetic score regimes: (i) constant positive scores, which preserve the original Euclidean edge ordering; (ii) randomly permuted scores, which retain the empirical score distribution while breaking sample associations; and (iii) uniform random scores drawn from $[0, 1]$.}
 % <review-response revision="3" id="R1.2" part="descriptor-ablation">
+
 \revision{The additional ablation analysis uses constant positive scores, which preserve Euclidean edge ordering, randomly permuted scores, which preserve the descriptor distribution while disrupting its association with samples, and uniform random scores in $[0,1]$.}
 % </review-response>
 
 % <review-response revision="3" id="R1.2" part="mst-topology-and-partitions">
 \revision{Reweighting can change the MST edge set and hence the candidate partitions available to the unchanged WCSS criterion.}
-% </review-response>
-
-% <review-response revision="3" id="R1.4" part="mst-and-partition-agreement">
+% </review-response> % <review-response revision="3" id="R1.4" part="mst-and-partition-agreement">
 \revision{On AP\_Colon\_Prostate, the reference trees differed in 7 of 354 edges (1.98\%) but yielded identical partitions.}
 % </review-response>
 
@@ -1349,7 +1349,7 @@ Alexandre L. M. Levada thanks CNPq (National Council for Scientific and Technolo
 \end{IEEEbiography}
 
 \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/Michel_Picture.jpg}}]{Michel F. C. Haddad}
-received the Ph.D. degree from the University of Cambridge, UK. He is a Reader (Associate Professor) in Statistics and Machine Learning at Queen Mary University of London, UK, where he co-founded and co-directs the Computational and Quantitative Methods (CQM) Research Group. He previously held research positions at the Alan Turing Institute and the University of Cambridge. His research interests include geometric machine learning, information geometry, time-series analysis, and causal inference. He is an Editor of the International Journal of Data Science and Analytics (JDSA) and serves on the Scientific Programme Committees of CFE-CMStatistics and the International Conference on Geometric Science of Information.
+received the Ph.D. degree from the University of Cambridge, UK. He is a Reader (Associate Professor) in Statistics and Machine Learning at Queen Mary University of London, UK, where he co-founded and co-directs the Computational and Quantitative Methods (CQM) Research Group. He previously held research positions at the Alan Turing Institute and the University of Cambridge. His research interests include geometric machine learning, information geometry, time-series analysis, and causal inference. He is an Editor of the International Journal of Data Science and Analytics (JDSA) and serves on the Scientific Committees of CFE-CMStatistics and the International Conference on Geometric Science of Information.
 \end{IEEEbiography}
 
 %\vspace{11pt}
