@@ -725,8 +725,8 @@ The reduced datasets in this experiment were sampled with scikit-learn's \texttt
 This first experimental set also provides a controlled ablation of the adopted curvature-aware factor. The Euclidean and curvature-aware pipelines use the same samples, standardized representation, neighborhood size, graph topology, Euclidean MST connectivity backbone, requested number of clusters, and WCSS extraction criterion. Their only methodological difference is whether the graph edges retain their Euclidean weights or are reweighted by the normalized endpoint descriptors. The paired results therefore isolate the aggregate contribution of the adopted curvature-aware reweighting relative to the Euclidean baseline.
 % </review-response>
 
-\textcolor{orange}
-{\textbf{Sugestão:} To isolate the contribution of the learned descriptors, we conducted an ablation study using three synthetic score regimes: (i) constant positive scores, which preserve the original Euclidean edge ordering; (ii) randomly permuted scores, which retain the empirical score distribution while breaking sample associations; and (iii) uniform random scores drawn from $[0, 1]$.}
+%\textcolor{orange}
+%{\textbf{Sugestão:} To isolate the contribution of the learned descriptors, we conducted an ablation study using three synthetic score regimes: (i) constant positive scores, which preserve the original Euclidean edge ordering; (ii) randomly permuted scores, which retain the empirical score distribution while breaking sample associations; and (iii) uniform random scores drawn from $[0, 1]$.}
 % <review-response revision="3" id="R1.2" part="descriptor-ablation">
 
 \revision{The additional ablation analysis uses constant positive scores, which preserve Euclidean edge ordering, randomly permuted scores, which preserve the descriptor distribution while disrupting its association with samples, and uniform random scores in $[0,1]$.}
