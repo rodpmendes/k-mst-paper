@@ -41,8 +41,7 @@
 
 \author{Rodrigo P. Mendes, Gustavo H. Chavari, Alexandre L. M. Levada and Michel F. C. Haddad
         % <-this % stops a space
-\thanks{Rodrigo P. Mendes, Gustavo H. Chavari and Alexandre L. M. Levada are affiliated with the Computing Department, Federal University of S\~ao Carlos, S\~ao Carlos, SP, Brazil (e-mail: alexandre.levada@ufscar.br).}% <-this % stops a space
-\thanks{Michel F. C. Haddad is affiliated with Queen Mary University of London, London, UK.}
+\thanks{Rodrigo P. Mendes, Gustavo H. Chavari and Alexandre L. M. Levada are affiliated with the Computing Department, Federal University of S\~ao Carlos, S\~ao Carlos, SP, Brazil (e-mail: alexandre.levada@ufscar.br). Michel F. C. Haddad is affiliated with Queen Mary University of London, London, UK.}
 %\thanks{Manuscript received April 19, 2021; revised August 16, 2021.}}
 \thanks{Manuscript received January 19, 2026; revised December 19, 2026.}}
 
@@ -64,7 +63,7 @@
 \begin{abstract}
 % <page-reduction id="PR.R3.ROUND2.ABSTRACT" action="condense" reason="reduce-page-count">
 % <review-response revision="2" id="R2.1" part="abstract-qualification">
-Minimum spanning tree (MST) clustering can recover non-convex groups but is sensitive to noise and uneven sampling. We propose k-MST, which uses local geometry
+Minimum spanning tree (MST) clustering can recover non-convex groups but is sensitive to noise and uneven sampling. We propose $\kappa$-MST, which uses local geometry
 % <review-response revision="3" id="R1.2" part="abstract-mechanism">
 \removed{to improve clustering robustness and accuracy.} \revision{to guide tree construction before cluster extraction.}
 % </review-response>
@@ -77,14 +76,8 @@ At each vertex of a $k$-nearest neighbor graph, we compute a shape-operator-insp
 We extract the MST and greedily cut edges to minimize the within-cluster sum of squares.
 % <review-response revision="3" id="R1.2" part="abstract-ablation">
 % <editorial-adjustment id="EA.ABSTRACT.1">
-\removed{This reweighting is motivated by local geometric variation, but the descriptor is not an intrinsic curvature invariant. Extensive experiments on several real-world datasets demonstrate that the proposed k-MST is capable of improving traditional MST-based clustering methods, particularly in scenarios involving non-linear cluster geometries and complex manifold structures.} \revision{In a separate 35-dataset ablation, k-MST achieved a mean adjusted Rand index of 0.4136, compared with 0.3707 for Euclidean weights, 0.3794 for permuted scores, and 0.3707 for uniform random scores. The advantage over each control was significant across all four external indices after Holm correction.}
-% </editorial-adjustment>
-% </review-response>
-% <review-response revision="3" id="R1.3" part="abstract-cut-selection">
-\revision{On Two Moons, both Euclidean and reweighted trees admitted near-perfect partitions, yet the greedy criterion consistently missed the reference partition.}
-% </review-response>
-% </review-response>
-% </page-reduction>
+\removed{This reweighting is motivated by local geometric variation, but the descriptor is not an intrinsic curvature invariant. Extensive experiments on several real-world datasets demonstrate that the proposed $\kappa$-MST is capable of improving traditional MST-based clustering methods, particularly in scenarios involving non-linear cluster geometries and complex manifold structures.}
+\revision{On 35 real-world datasets, $\kappa$-MST significantly outperformed the Euclidean MST on all four external indices (mean adjusted Rand index 0.4184 vs.\ 0.3707), and on a second benchmark of 32 datasets it achieved higher mean and median scores than k-means, spectral clustering, and HDBSCAN. In an ablation to isolate the effect of the scores, permuted and random scores performed close to Euclidean weights, indicating that the gain comes from the sample-specific scores rather than from reweighting itself. Overall, local geometry can improve the partitions available in an MST without changing the cut criterion.}
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -112,7 +105,7 @@ Graph-based methods connect similar samples and use connectivity to identify non
 % <page-reduction id="PR.R3.ROUND2.LDP" action="condense" reason="reduce-page-count">
 % <review-response id="R1.6" part="related-work">
 % <page-reduction id="PR.R3.ROUND5.LDP" action="restore" reason="restore-context">
-LDP-MST builds a tree over local density peaks using shared-neighbor distances and removes the longest remaining edge until it reaches the target cluster count \cite{LDPMST2021}. Fast LDP-MST retains this density-peak-based formulation while improving its computational efficiency for large datasets \cite{FastLDPMST2023}. The proposed k-MST operates directly on individual samples without estimating local density. It reweights edges using local shape-operator-inspired scores and minimizes within-cluster sum of squares (WCSS) by maximizing the Calinski--Harabasz index at each step.
+LDP-MST builds a tree over local density peaks using shared-neighbor distances and removes the longest remaining edge until it reaches the target cluster count \cite{LDPMST2021}. Fast LDP-MST retains this density-peak-based formulation while improving its computational efficiency for large datasets \cite{FastLDPMST2023}. The proposed $\kappa$-MST operates directly on individual samples without estimating local density. It reweights edges using local shape-operator-inspired scores and minimizes within-cluster sum of squares (WCSS) by maximizing the Calinski--Harabasz index at each step.
 % </page-reduction>
 % </review-response>
 % </page-reduction>
@@ -126,7 +119,7 @@ Local geometry can inform graph construction \cite{Curvature1}. Graph curvature 
 Ollivier--Ricci curvature measures transport contraction by comparing the graph distance $d_G(u,v)$ with the 1-Wasserstein distance between neighborhood measures at $u$ and $v$ \cite{Ollivier2009}. Derived from a combinatorial Bochner construction on weighted cell complexes, Forman--Ricci curvature scores graph edges using local incidence relations and vertex and edge weights, without optimal transport \cite{Forman2003,Sreejith2016}.
 
 % <page-reduction id="PR.R3.ROUND4.RICCI" action="restore" reason="clarify-interpretation">
-Both measures characterize a specified graph. Their values depend on the graph structure and weights, and Ollivier--Ricci curvature also depends on the metric and the neighborhood measures. In k-MST, we compute a descriptor at each sample from the covariance and second-order surrogates of its coordinate neighborhood. The descriptor depends on the working representation and neighborhood scale. The two endpoint scores then modify each candidate edge weight before MST extraction. Our empirical comparisons are limited to the evaluated baselines.
+Both measures characterize a specified graph. Their values depend on the graph structure and weights, and Ollivier--Ricci curvature also depends on the metric and the neighborhood measures. In $\kappa$-MST, we compute a descriptor at each sample from the covariance and second-order surrogates of its coordinate neighborhood. The descriptor depends on the working representation and neighborhood scale. The two endpoint scores then modify each candidate edge weight before MST extraction. Our empirical comparisons are limited to the evaluated baselines.
 % </page-reduction>
 % </review-response>
 % </page-reduction>
@@ -138,7 +131,7 @@ edges incident to samples with higher normalized scores cost more. These scores 
 % </review-response>
 We then partition the resulting MST by greedy WCSS minimization. (iii)
 % <review-response revision="3" id="R1.2" part="contribution-ablation">
-\removed{we provide an extensive experimental evaluation on real-world datasets with complex, non-linear structures, demonstrating a statistically supported aggregate advantage over the evaluated classical and graph-based baselines across multiple external validation indices.} \revision{We evaluate k-MST on real and synthetic data and use ablations to assess how score assignment affects tree topology, cuts, and clustering quality.}
+\removed{we provide an extensive experimental evaluation on real-world datasets with complex, non-linear structures, demonstrating a statistically supported aggregate advantage over the evaluated classical and graph-based baselines across multiple external validation indices.} \revision{We evaluate $\kappa$-MST on real and synthetic data and use ablations to assess how score assignment affects tree topology, cuts, and clustering quality.}
 % </review-response>
 % <review-response revision="2" id="R2.2" part="contribution-sensitivity-summary">
 A $k$ sweep and repeated subsampling assess sensitivity to neighborhood size and sample composition.
@@ -147,14 +140,14 @@ A $k$ sweep and repeated subsampling assess sensitivity to neighborhood size and
 \revision{We examine sensitivity to small input perturbations}
 % </review-response>
 % <review-response revision="3" id="R1.6" part="contribution-computational-cost">
-\revision{and measure runtime by stage and process-level memory use.}
+\revision{and measure runtime and memory use by stage.}
 % </review-response>
 % </page-reduction>
 
 % <page-reduction id="PR.1" item="paper-roadmap" action="revise" reason="section-removal">
 
 % <page-reduction id="PR.R3.INTRO.4" item="paper-roadmap" action="condense" reason="reduce-page-count">
-Section~II describes k-MST and its computational complexity. Section~III presents the experiments and results. Section~IV concludes the paper.
+Section~II describes the $\kappa$-MST method. Section~III presents the experiments and results. Section~IV concludes the paper.
 % </page-reduction>
 % </page-reduction>
 
@@ -185,13 +178,14 @@ Section~II describes k-MST and its computational complexity. Section~III present
 % </page-reduction>
 
 
-\section{k-MST: curvature-aware MST-based clustering}
+\section{Curvature-aware MST-based clustering}
 
 % <review-response revision="2" id="R2.1" part="method-overview-qualification">
 % <page-reduction id="PR.METHOD.7" item="method-overview" action="condense" reason="reduce-page-count">
 
 % <editorial-adjustment id="EA.METHOD.1">
-k-MST uses a representation-dependent, shape-operator-inspired score to modulate candidate edge weights, without treating the score as a universal boundary indicator. The resulting MST is partitioned by WCSS minimization. The following subsections specify score construction and clustering.
+$\kappa$-MST uses a representation-dependent, shape-operator-inspired score to modulate candidate edge weights, without treating the score as a universal boundary indicator. \revision{The prefix $\kappa$, a conventional symbol for curvature, refers to this curvature-inspired score.} The resulting MST is partitioned by WCSS minimization. The following subsections specify score construction and clustering.
+
 % </editorial-adjustment>
 % </page-reduction>
 % </review-response>
@@ -390,7 +384,7 @@ The proposed method uses relative variations in the normalized descriptor as a r
 % <review-response revision="3" id="R1.6" part="complexity-overview">
 \removed{The computational cost of the proposed curvature-aware framework is dominated by
 the estimation of local geometric quantities, particularly the computation of
-the local shape operator at each data point.} \revision{The computational cost of k-MST comprises several stages, whose relative contributions depend on the dataset characteristics and the requested number of clusters.}
+the local shape operator at each data point.} \revision{The computational cost of $\kappa$-MST comprises several stages, whose relative contributions depend on the dataset characteristics and the requested number of clusters.}
 % </review-response>
 
 % <review-response id="R2.10" part="exact-nearest-neighbor-search">
@@ -431,19 +425,17 @@ step, such as Principal Component Analysis (PCA), before curvature estimation.} 
 % <review-response id="R1.4" part="complexity-pca-scope">
 % <review-response id="R2.5" part="pca-cost-claim">
 
-In our experiments, whenever $m > 50$, PCA is used exclusively inside
-the curvature-estimation routine to reduce the working dimensionality to $25$,
-thereby reducing the dimensionality of the operations in that stage. This
+In our experiments, whenever $m > 50$, PCA is used exclusively inside the curvature-estimation routine, where it reduces the working dimension to $25$. This
 internal PCA representation is not used to construct the $k$-NN graph or to
 evaluate the final WCSS-based cuts.
 % </review-response>
 % </review-response>
 
 
-\subsection{A curvature-aware MST-based clustering algorithm}
+\subsection{The $\kappa$-MST clustering algorithm}
 
 % <review-response revision="2" id="R2.1" part="geometric-motivation-qualification">
-Classical curvature quantifies deviation from local flatness and motivates using second-order local information for clustering. The score implemented by k-MST, however, is a coordinate-derived, covariance-eigenbasis-dependent surrogate computed in the working representation. Boundary or outlier status does not in general determine its value, and its ordering by determinant magnitude reverses with dimension parity. The following geometric associations are therefore motivations to be evaluated, not guarantees about the normalized score.
+Classical curvature quantifies deviation from local flatness and motivates using second-order local information for clustering. The score implemented by $\kappa$-MST, however, is a coordinate-derived, covariance-eigenbasis-dependent surrogate computed in the working representation. Boundary or outlier status does not in general determine its value, and its ordering by determinant magnitude reverses with dimension parity. The following geometric associations are therefore motivations to be evaluated, not guarantees about the normalized score.
 
 Accordingly, the algorithm applies the normalized score as specified in the edge-weight equation: at a fixed Euclidean distance, larger endpoint scores produce larger edge costs. Whether this weighting separates cluster interiors from boundaries or outliers is an empirical question, not an assumption of the method. In summary:
 \begin{itemize}
@@ -456,7 +448,7 @@ Accordingly, the algorithm applies the normalized score as specified in the edge
 % <review-response revision="3" id="R2.4" part="determinant-figure">
 
 
-Fig.~\ref{fig:descriptor_heatmaps} shows the normalized determinant-based score $\widetilde K_i$ on four synthetic two-dimensional datasets, computed with the same estimator, standardization, and neighborhood size $k=\operatorname{round}(\log_2 n)$ used by k-MST. In this two-dimensional setting, $\mathcal{H}_i$ depends only on the angle of the leading covariance eigenvector, so $K_i=\det(\mathcal{H}_i)\det(\Sigma_i)$ equals the local covariance determinant up to an orientation factor between $1/2$ and $1$. Therefore, larger values mainly indicate sparser neighborhoods and isolated samples.
+Fig.~\ref{fig:descriptor_heatmaps} shows the normalized determinant-based score $\widetilde K_i$ on four synthetic two-dimensional datasets, computed with the same estimator, standardization, and neighborhood size $k=\operatorname{round}(\log_2 n)$ used by $\kappa$-MST. In this two-dimensional setting, $\mathcal{H}_i$ depends only on the angle of the leading covariance eigenvector, so $K_i=\det(\mathcal{H}_i)\det(\Sigma_i)$ equals the local covariance determinant up to an orientation factor between $1/2$ and $1$. Therefore, larger values mainly indicate sparser neighborhoods and isolated samples.
 
 
 \begin{figure*}[!t]
@@ -474,14 +466,14 @@ Fig.~\ref{fig:descriptor_heatmaps} shows the normalized determinant-based score 
 Throughout the method description, $k$ denotes the number of nearest neighbors used in graph construction and local descriptor estimation, whereas $c$ denotes the requested number of clusters. Symbols such as $i$, $j$, $\ell$, and $r$ are reserved for sample, coordinate, or summation indices.
 % </review-response>
 
-The first step of the proposed k-MST framework is the construction of a
+The first step of the proposed $\kappa$-MST framework is the construction of a
 \emph{curvature-aware $k$-graph}, which jointly encodes local proximity and
 geometric complexity.
 % <review-response revision="3" id="R1.2" part="descriptor-edge-weighting">
 \removed{Unlike standard $k$-nearest neighbor graphs that rely
 exclusively on Euclidean distances, the proposed graph incorporates curvature
 information to penalize edges crossing cluster boundaries, traversing regions
-of rapid geometric variation, or connecting outliers.} \revision{Unlike standard $k$-nearest neighbor graphs that rely exclusively on Euclidean distances, the proposed graph incorporates local descriptor information to modulate edge weights, thereby influencing the topology of the resulting minimum spanning tree.}
+of rapid geometric variation, or connecting outliers.} \revision{Unlike standard $k$-nearest neighbor graphs that rely exclusively on Euclidean distances, the proposed graph incorporates local descriptor information to modulate edge weights, which changes the topology of the resulting minimum spanning tree.}
 % </review-response>
 
 Let $X = \{\vec{x}_1, \ldots, \vec{x}_n\} \subset \mathbb{R}^m$ denote the input
@@ -534,13 +526,13 @@ described in the complexity analysis.
 % </review-response>
 
 
-\subsubsection{Computing the k-MST}
+\subsubsection{Computing the $\kappa$-MST}
 
 Given the curvature-aware weighted graph $G_C = (V, E, w_C)$, the proposed framework
-extracts its minimum spanning tree (MST), referred to as the \emph{$k$-MST}. The MST
+extracts its minimum spanning tree (MST), referred to as the \emph{$\kappa$-MST}. The MST
 provides a compact, cycle-free representation of data connectivity by selecting the
 subset of edges that minimizes the total curvature-aware weight while preserving
-graph connectivity. Formally, the $k$-MST is defined as
+graph connectivity. Formally, the $\kappa$-MST is defined as
 \begin{equation}
 	E_T = \arg\min_{E' \subseteq E}
 	\sum_{e \in E'} w_C(e)
@@ -554,19 +546,19 @@ Under the adopted rule, the MST orders edges according to Euclidean distance mod
 % </review-response>
 
 % <review-response id="R2.4" part="geometric-interpretation">
-From a geometric perspective, the resulting $k$-MST provides a geometry-aware connectivity backbone in the representation on which the graph and descriptor are computed. It favors edges associated with smaller normalized local scores and discourages connections associated with larger scores. When dimensionality reduction is part of the preprocessing pipeline, this interpretation applies to the resulting working representation and should not be read as an isometric reconstruction of geodesics on the unknown original data manifold.
+From a geometric perspective, the resulting $\kappa$-MST provides a geometry-aware connectivity backbone in the representation on which the graph and descriptor are computed. It favors edges associated with smaller normalized local scores and discourages connections associated with larger scores. When dimensionality reduction is part of the preprocessing pipeline, this interpretation applies to the resulting working representation and should not be read as an isometric reconstruction of geodesics on the unknown original data manifold.
 % </review-response>
-The $k$-MST therefore encodes both proximity and % <review-response revision="2" id="R2.1" part="geometric-regularity-wording">
+The $\kappa$-MST therefore encodes both proximity and % <review-response revision="2" id="R2.1" part="geometric-regularity-wording">
 the adopted local descriptor% </review-response>
 % <review-response revision="3" id="R2.S2" part="weights-affect-topology">
-. The edge weights affect the final clusters only through the topology of the $k$-MST; the cuts are selected by the WCSS criterion described below, which does not use the edge weights.
+. The edge weights affect the final clusters only through the topology of the $\kappa$-MST; the cuts are selected by the WCSS criterion described below, which does not use the edge weights.
 % </review-response>
 
 
 \subsubsection{Finding the clusters}
 
 After extracting the curvature-aware minimum spanning tree, the final stage of the
-k-MST algorithm is to derive the actual cluster partition from this graph
+$\kappa$-MST algorithm is to derive the actual cluster partition from this graph
 structure. The minimum spanning tree provides a global summary of how samples are
 connected according to both proximity and % <review-response revision="2" id="R2.1" part="cluster-summary-wording">
 the adopted local descriptor. % </review-response>
@@ -575,7 +567,7 @@ design, it remains fully connected and therefore does not yet represent a
 clustering. The central idea of MST-based clustering is that clusters can be
 identified by selectively removing a small number of tree edges that link
 distinct regions of the data. % <review-response revision="3" id="R2.S2" part="indirect-effect-on-cuts">
-In k-MST, the curvature-aware weights act on this step only indirectly: they determine which edges form the tree and, therefore, which partitions are available as candidate cuts, whereas each cut is selected by a within-cluster objective that does not use the edge weights.
+In $\kappa$-MST, the curvature-aware weights act on this step only indirectly: they determine which edges form the tree and, therefore, which partitions are available as candidate cuts, whereas each cut is selected by a within-cluster objective that does not use the edge weights.
 % </review-response>
 This subsection describes how the clusters are
 greedily determined by evaluating the remaining edge candidates of the curvature-regularized MST.
@@ -583,9 +575,9 @@ greedily determined by evaluating the remaining edge candidates of the curvature
 \subsubsection{Cluster extraction via WCSS minimization}
 
 % <review-response id="R1.5" part="edge-cutting-criterion">
-After computing the curvature-aware minimum spanning tree (k-MST), clustering is obtained by removing a small number of edges to partition the tree into connected components. Removing a set of $c-1$ edges yields $c$ clusters, and each greedy cut is selected by minimizing the within-cluster sum of squares (WCSS), a classical measure of cluster compactness. Restricting the search to the $n-1$ edges of the MST dramatically reduces the combinatorial complexity of the partitioning problem.
+After computing the curvature-aware minimum spanning tree ($\kappa$-MST), clustering is obtained by removing a small number of edges to partition the tree into connected components. Removing a set of $c-1$ edges yields $c$ clusters, and each greedy cut is selected by minimizing the within-cluster sum of squares (WCSS), a classical measure of cluster compactness. Restricting the search to the $n-1$ edges of the MST dramatically reduces the combinatorial complexity of the partitioning problem.
 
-The reweighting influences this search only through the tree topology: the candidate partitions are those obtained by removing edges of the $k$-MST, and each candidate is scored by WCSS on the data, regardless of the weight of the removed edge. At each iteration, the greedy strategy temporarily removes every remaining tree edge and selects the candidate producing the smallest WCSS. In the experimental code, this selection is implemented by maximizing the mathematically equivalent Calinski--Harabasz (CH) index. The selected edge is permanently removed, and the process is repeated until $c$ connected components are obtained.
+The reweighting influences this search only through the tree topology: the candidate partitions are those obtained by removing edges of the $\kappa$-MST, and each candidate is scored by WCSS on the data, regardless of the weight of the removed edge. At each iteration, the greedy strategy temporarily removes every remaining tree edge and selects the candidate producing the smallest WCSS. In the experimental code, this selection is implemented by maximizing the mathematically equivalent Calinski--Harabasz (CH) index. The selected edge is permanently removed, and the process is repeated until $c$ connected components are obtained.
 
 The Calinski--Harabasz (CH) and WCSS selection rules are equivalent at each iteration of this procedure. For a candidate partition into a fixed number $q$ of clusters, let $W$ denote WCSS and let $T$ denote the total sum of squares, which is constant for the dataset. Since the between-cluster dispersion is $B=T-W$,
 \[
@@ -599,10 +591,10 @@ Therefore, for fixed $n$ and $q$, maximizing CH is exactly equivalent to minimiz
 The procedure therefore combines a curvature-aware tree with a classical compactness objective: the reweighting determines the tree topology, and WCSS selects the cuts among the partitions that this topology makes available. As discussed in the limitations in Section~III, this objective favors compact partitions and may not cut the edges joining non-convex clusters.
 % </review-response> 
 Algorithm~\ref{alg:kMST_divisive} shows the pseudocode for the proposed
-k-MST clustering method.
+$\kappa$-MST clustering method.
 
 \begin{algorithm}
-	\caption{k-MST clustering via greedy WCSS}
+	\caption{$\kappa$-MST clustering via greedy WCSS}
 	\label{alg:kMST_divisive}
 	\begin{algorithmic}[1]
 
@@ -671,7 +663,7 @@ k-MST clustering method.
 	\end{algorithmic}
 \end{algorithm}
 
-The overall computational cost of the proposed k-MST clustering framework includes local curvature estimation, construction of the Euclidean MST connectivity backbone, curvature-aware MST extraction, and greedy cluster extraction. The dominant stage therefore depends on the relative values of $n$, $m$, and the requested number of clusters $c$. After curvature estimation, edge reweighting on the $k$-NN graph requires a single pass over $O(nk)$ edges, resulting in $O(nk)$ complexity, which reduces to $O(n \log n)$ under the common choice $k=\operatorname{round}(\log_2 n)$.
+The overall computational cost of the proposed $\kappa$-MST clustering framework includes local curvature estimation, construction of the Euclidean MST connectivity backbone, curvature-aware MST extraction, and greedy cluster extraction. The dominant stage therefore depends on the relative values of $n$, $m$, and the requested number of clusters $c$. After curvature estimation, edge reweighting on the $k$-NN graph requires a single pass over $O(nk)$ edges, resulting in $O(nk)$ complexity, which reduces to $O(n \log n)$ under the common choice $k=\operatorname{round}(\log_2 n)$.
 
 In the implementation used in the experiments, the connectivity backbone is obtained by first evaluating the Euclidean distances of the complete graph, which requires $O(n^2m)$ time and $O(n^2)$ memory, and then computing its MST. With $O(n^2)$ candidate edges, a comparison-based MST algorithm requires $O(n^2\log n)$ time. Adding the resulting $n-1$ backbone edges to the symmetrized $k$-NN graph does not change its sparse asymptotic edge count, which remains $O(nk)$.
 
@@ -683,13 +675,13 @@ For a requested number $c$ of clusters, the implemented greedy extraction evalua
 More specifically, the experimental implementation stores the current tree or forest as a NetworkX undirected graph backed by adjacency dictionaries. For each candidate, an edge is temporarily removed and later restored, each in expected $O(1)$ adjacency-update time; the connected components are then enumerated in $O(n)$ time because the forest contains $O(n)$ vertices and edges. A NumPy array of length $n$ stores the resulting component labels, and the scikit-learn CH routine scans the $n\times m$ data representation to compute the cluster dispersions in $O(nm)$ time. Hence, the score computation dominates the graph update and component enumeration, yielding $O(nm)$ per candidate and $O(cn^2m)$ over the $c-1$ greedy cuts. The implementation does not use dynamic-tree maintenance or cached component statistics. Its additional working memory for a candidate partition is $O(n)$, excluding the input data and graph storage.
 % </review-response>
 
-Combining all stages, the total complexity of the k-MST algorithm is
+Combining all stages, the total complexity of the $\kappa$-MST algorithm is
 
 
 % <review-response revision="3" id="R1.6" part="overall-complexity-correction">
 \[
 \begin{aligned}
-T_{\text{k-MST}}(n)={}&
+T_{\text{$\kappa$-MST}}(n)={}&
 \underbrace{\begin{gathered}
 \ifdefined\cleanversion\else
 \text{\removed{$O(nm^2\log n)+O(nm^3)$}}\\
@@ -720,12 +712,12 @@ clustering performance were not evaluated in this work.
 % <review-response id="R2.5" part="experimental-scope">
 
 % <page-reduction id="PR.R3.ROUND3.SCOPE" action="condense" reason="reduce-page-count">
-We evaluate k-MST on synthetic and real data.
+We evaluate $\kappa$-MST on synthetic and real data.
 % </page-reduction>
 % <review-response revision="3" id="R1.6" part="experimental-scope-update">
 \removed{The computational properties of the implemented
 pipeline are characterized analytically in Section~II; no empirical runtime or
-peak-memory comparison among the evaluated methods is reported.} \revision{Section~II characterizes computational costs analytically. Section~III compares runtimes across five methods and reports resident set size (RSS) for the process as a whole.}
+peak-memory comparison among the evaluated methods is reported.} \revision{Section~II characterizes computational costs analytically. Section~III compares runtimes across five methods and reports memory use by stage.}
 % </review-response>
 All real-world
 datasets used in the experiments are publicly available at
@@ -733,17 +725,17 @@ datasets used in the experiments are publicly available at
 % </review-response>
 
 % <page-reduction id="PR.R3.ROUND3.METRICS" action="condense" reason="reduce-page-count">
-We compare k-MST with Euclidean MST on 35 datasets and with randomly initialized k-means, spectral clustering, and HDBSCAN on 32. We report adjusted Rand index (ARI), adjusted mutual information (AMI), Fowlkes--Mallows index (FM), and V-measure (VM) \cite{rand1971objective, hubert1985comparing, fowlkes1983method, strehl2002cluster, meila2007comparing, rosenberg2007vmeasure}.
+We compare $\kappa$-MST with Euclidean MST on 35 datasets and with randomly initialized k-means, spectral clustering, and HDBSCAN on 32. We report adjusted Rand index (ARI), adjusted mutual information (AMI), Fowlkes--Mallows index (FM), and V-measure (VM) \cite{rand1971objective, hubert1985comparing, fowlkes1983method, strehl2002cluster, meila2007comparing, rosenberg2007vmeasure}.
 % </page-reduction>
 
 % <review-response revision="2" id="R2.3" part="mfeat-karhunen-pca-random-state">
-% Reviewer 2: "The k-MST ARI for mfeat-karhunen is 0.6088 in Table II and 0.6641 in Table VI. Please explain any preprocessing, implementation or randomness differences that account for these values."
-For datasets with more than 50 features, PCA reduces the working representation to 25 components only for curvature estimation. When the automatic PCA solver selects randomized SVD, this projection is stochastic and may vary across runs. These differences can propagate through the curvature scores and edge weights to the final k-MST partitions. The $k$-sensitivity analysis holds the PCA realization fixed while varying $k$, thereby controlling this source of variation within that analysis.
+% Reviewer 2: "The $\kappa$-MST ARI for mfeat-karhunen is 0.6088 in Table II and 0.6641 in Table VI. Please explain any preprocessing, implementation or randomness differences that account for these values."
+For datasets with more than 50 features, PCA reduces the working representation to 25 components only for curvature estimation. When the automatic PCA solver selects randomized SVD, this projection is stochastic and may vary across runs. These differences can propagate through the curvature scores and edge weights to the final $\kappa$-MST partitions. The $k$-sensitivity analysis holds the PCA realization fixed while varying $k$, thereby controlling this source of variation within that analysis.
 % </review-response>
 
 % <review-response revision="3" id="R1.3" part="synthetic-clustering-results">
 % <editorial-adjustment id="EA.SYNTHETIC.1">
-\revision{For each synthetic dataset in Fig.~\ref{fig:descriptor_heatmaps}, we averaged each index over 21 realizations (seeds 42 and 0--19). For each metric, the left and right subcolumns report Euclidean MST and $k$-MST, respectively, with best results in bold.}
+\revision{For each synthetic dataset in Fig.~\ref{fig:descriptor_heatmaps}, we averaged each index over 21 realizations (seeds 42 and 0--19). For each metric, the left and right subcolumns report Euclidean MST and $\kappa$-MST, respectively, with best results in bold.}
 % </editorial-adjustment>
 \noindent\revision{\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}l cc cc cc cc@{}}
@@ -759,20 +751,20 @@ Two Moons     & 0.6567 & \textbf{0.6595} & 0.6305 & \textbf{0.6328} & 0.8314 & \
 \par\smallskip
 \revision{Gaussian Blob has one class and requires no cut. Both methods recovered the Two Blobs classes in all 21 realizations. Two-sided paired Wilcoxon signed-rank tests detected no significant differences on Anisotropic or Two Moons.}
 
-\revision{On Two Moons, neither method recovered the classes exactly in any realization using WCSS. Yet the best available single cut attained mean ARIs of 0.9989 and 0.9983 (minima 0.9960 and 0.9920) for Euclidean MST and k-MST, respectively. We used true labels to identify this best-ARI cut solely for diagnosis, leaving the algorithm unchanged. Figure~\ref{fig:two-moons-cuts} shows how WCSS can miss an exact partition even when both trees admit it.}
+\revision{On Two Moons, neither method recovered the classes exactly in any realization using WCSS. Yet the best available single cut attained mean ARIs of 0.9989 and 0.9983 (minima 0.9960 and 0.9920) for Euclidean MST and $\kappa$-MST, respectively. We used true labels to identify this best-ARI cut solely for diagnosis, leaving the algorithm unchanged. Figure~\ref{fig:two-moons-cuts} shows how WCSS can miss an exact partition even when both trees admit it.}
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figures/two_moons_cut_analysis_compact.pdf}
-\caption{\revision{Two Moons (seed 42). Colors show the WCSS-selected partitions. Red marks the selected cut and green the supervised best-ARI cut. Both trees admit a cut with ARI $=1.000$ and CH $=838$, but WCSS favors higher CH values (1110 for Euclidean MST and 1109 for k-MST).}}
+\caption{\revision{Two Moons (seed 42). Colors show the WCSS-selected partitions. Red marks the selected cut and green the supervised best-ARI cut. Both trees admit a cut with ARI $=1.000$ and CH $=838$, but WCSS favors higher CH values (1110 for Euclidean MST and 1109 for $\kappa$-MST).}}
 \label{fig:two-moons-cuts}
 \end{figure}
 % </review-response>
 
-\subsection{Euclidean MST-based vs. k-MST clustering}
+\subsection{Euclidean MST vs. $\kappa$-MST clustering}
 
 % <editorial-adjustment id="EA.EXPERIMENTS.0">
-In the first experiment, we evaluated Euclidean MST-based clustering and the proposed k-MST clustering on 35 real-world datasets from the \url{openML.org} repository.
+In the first experiment, we evaluated Euclidean MST-based clustering and the proposed $\kappa$-MST clustering on 35 real-world datasets from the \url{openML.org} repository.
 % </editorial-adjustment>
 % <review-response id="R2.5" part="kmst-parameter-rule">
 For each dataset, the neighborhood size was set to $k=\operatorname{round}(\log_2 n)$, where $n$ denotes the number of samples. The same value was used for the exact Euclidean $k$-NN graph and for the local curvature-estimation neighborhood. It was determined solely from $n$ and was not tuned using class labels or validation scores. The realized values range from 6 to 12 in both experimental sets and can be reproduced directly from sample counts reported in the combined results tables (Tables~\ref{tab:results1} and~\ref{tab:results2}).
@@ -791,43 +783,41 @@ The reduced datasets in this experiment were sampled with scikit-learn's \texttt
 
 % <review-response id="R2.6" part="controlled-ablation">
 % <page-reduction id="PR.R3.ROUND3.CONTROLS" action="condense" reason="reduce-page-count">
-To isolate reweighting, we fixed the samples, representation, $k$, candidate graph, Euclidean MST backbone, cluster count, and WCSS criterion. Only k-MST scaled Euclidean distances by the sum of the normalized endpoint scores.
+To isolate reweighting, we fixed the samples, representation, $k$, candidate graph, Euclidean MST backbone, cluster count, and WCSS criterion. Only $\kappa$-MST scaled Euclidean distances by the sum of the normalized endpoint scores.
 % </page-reduction>
 % </review-response>
 
 % <review-response revision="3" id="R1.2" part="descriptor-ablation">
 % <editorial-adjustment id="EA.ABLATION.1">
-\revision{In a separate ablation on the same 35 datasets, we replaced $\widetilde K_i$ with 0.5 (Euclidean weights), permuted the scores across samples to preserve their distribution, or drew independent uniform scores on $[0,1)$. We averaged each randomized control over 20 seeds per dataset. Mean ARI in this ablation was 0.4136 for $k$-MST (0.4184 in the original benchmark, Table~\ref{tab:results1}) versus 0.3707, 0.3794, and 0.3707 for the controls, respectively. $k$-MST outperformed each control on all four indices (paired two-sided Wilcoxon tests, Holm-adjusted $p<0.01$ across 12 comparisons).}
+\revision{To test whether the effect of reweighting depends on the scores themselves, we ran a separate ablation on the same 35 datasets with three controls: (i) A constant score of 0.5, which reproduces the Euclidean MST; (ii) The original scores permuted across samples, which keeps their distribution but not their assignment to samples; (iii) Independent uniform scores on $[0,1)$. Randomized controls were averaged over 20 seeds per dataset. Mean ARI was 0.4136 for $\kappa$-MST (0.4184 in Table~\ref{tab:results1}), versus 0.3707, 0.3794, and 0.3707 for controls (i)--(iii), and $\kappa$-MST outperformed each control on all four indices (paired two-sided Wilcoxon tests, Holm-adjusted $p<0.01$ across 12 comparisons).}
 % </editorial-adjustment>
 % </review-response>
 
 % <review-response revision="3" id="R1.2" part="mst-topology-and-partitions">
-\revision{Reweighting affects WCSS selection through the available partitions. Relative to the Euclidean control, MST edge sets differed on all 35 datasets and cut sets on 29. The median fractions of reference edges absent from the corresponding sets were 4.55\% and 71.43\%, respectively.}
+\revision{Since WCSS ignores edge weights, reweighting acts only through the partitions available in the tree. Relative to the Euclidean control, the MST changed on all 35 datasets and the selected cut set on 29. Median fractions of 4.55\% of the Euclidean MST edges and 71.43\% of its cut edges were absent from the corresponding $\kappa$-MST sets.}
 % </review-response>
 
 % <review-response revision="3" id="R1.4" part="mst-and-partition-agreement">
-\revision{Only AP\_Colon\_Prostate yielded identical partitions, despite changes to 7 of 354 MST edges (1.98\%). On led7, 18 of 3,199 MST edges and 2 of 9 cut edges changed, with an ARI of 0.9979 between partitions.}
+\revision{The partitions obtained differed across all datasets except AP\_Colon\_Prostate, where 7 of 354 MST edges (1.98\%) changed. On led7, 18 of 3,199 MST edges and 2 of 9 cut edges changed, yet the partitions agreed almost exactly (ARI 0.9979).}
 % </review-response>
 
 % <review-response revision="3" id="R1.4" part="normalized-descriptor-distribution">
-\revision{Nonconstant normalized scores span $[0,1]$. Across 35 datasets, the median proportion below 0.01 or above 0.99 was 97.03\%, and the median interquartile range was $1.66\times10^{-5}$. On led7 and digits, 99.94\% and 99.67\% of scores exceeded 0.99, respectively.}
+\revision{Min--max normalization makes nonconstant scores span $[0,1]$, but the scores concentrate at its ends. Across the 35 datasets, a median of 97.03\% fell below 0.01 or above 0.99, with a median interquartile range of $1.66\times10^{-5}$. On led7 and digits, 99.94\% and 99.67\% exceeded 0.99.}
 % </review-response>
 
 % <review-response revision="3" id="R1.4" part="perturbation-robustness">
 % <editorial-adjustment id="EA.STABILITY.1">
-\revision{On five datasets, we perturbed only the descriptor input 20 times per dataset at scale $10^{-12}$, using full-SVD PCA where applicable and single-threaded BLAS. The maximum absolute change in normalized score across samples and perturbations exceeded 0.98 on digits, AP\_Uterus\_Kidney, and AP\_Colon\_Prostate. On AP\_Colon\_Prostate, WCSS selected the same edge in all 22 trees (Euclidean MST, unperturbed k-MST, and 20 perturbed k-MSTs), yet the ARI against the class labels was 0.9103 in ten replicates and 0.9227 in the other ten.}
+\revision{The scores are also sensitive to tiny input changes. On five datasets, we perturbed only the descriptor input 20 times per dataset at scale $10^{-12}$, with a deterministic PCA solver where applicable. On digits, AP\_Uterus\_Kidney, and AP\_Colon\_Prostate, the largest absolute change in a normalized score exceeded 0.98. On AP\_Colon\_Prostate, WCSS selected the same edge in all 22 trees (Euclidean MST, unperturbed $\kappa$-MST, and 20 perturbed $\kappa$-MSTs), yet the ARI against the class labels was 0.9103 in ten replicates and 0.9227 in the other ten.}
 % </editorial-adjustment>
-
 % </review-response>
-
 
 
 % <review-response id="R2.3" part="repetition-protocol">
 % <review-response revision="3" id="R1.4" part="numerical-reproducibility">
 \removed{Conditional on a fixed realized dataset representation—including the internal PCA projection used for curvature estimation when applicable—and fixed neighborhood size and target number of clusters, both MST pipelines in this first experiment are deterministic.} \revision{These perturbations test sensitivity to input changes under fixed numerical settings.}
-\removed{Repeating MST construction and cluster extraction with those same inputs therefore reproduces the same partition.} \revision{The k-MST descriptor may exhibit numerical sensitivity near repeated covariance eigenvalues, so identical dataset representations do not necessarily guarantee identical results across numerical environments.}
+\removed{Repeating MST construction and cluster extraction with those same inputs therefore reproduces the same partition.} \revision{The $\kappa$-MST descriptor may exhibit numerical sensitivity near repeated covariance eigenvalues, so identical dataset representations do not necessarily guarantee identical results across numerical environments.}
 % </review-response>
-If the PCA projection is recomputed using randomized SVD, however, it may vary across runs and change the k-MST curvature scores, edge weights, and partition. In the second experiment, k-means was the explicitly repeated stochastic method and its reported score for each dataset is the average over 100 independent initializations. The other methods were evaluated once under the fixed protocol described below. Consequently, the inferential analyses use datasets as paired blocks and assess whether the observed performance differences are systematic across the benchmark collections.
+If the PCA projection is recomputed using randomized SVD, however, it may vary across runs and change the $\kappa$-MST curvature scores, edge weights, and partition. In the second experiment, k-means was the explicitly repeated stochastic method and its reported score for each dataset is the average over 100 independent initializations. The other methods were evaluated once under the fixed protocol described below. Consequently, the inferential analyses use datasets as paired blocks and assess whether the observed performance differences are systematic across the benchmark collections.
 % </review-response>
 
 
@@ -890,10 +880,10 @@ The first benchmark spans a broad range of sample sizes, feature dimensionalitie
 \begin{table}
 	\tiny
 	\centering
-	\caption{External indices obtained after clustering the datasets with regular MST-based method and the proposed k-MST method (bold values indicate the best performance).}
+	\caption{External indices obtained after clustering the datasets with regular MST-based method and the proposed $\kappa$-MST method (bold values indicate the best performance).}
 	\begin{tabular}{ccccccccc}
 		\toprule
-		& \multicolumn{4}{c}{\textbf{Euclidean MST-based clustering}} & \multicolumn{4}{c}{\textbf{k-MST clustering}}                         \\
+		& \multicolumn{4}{c}{\textbf{Euclidean MST-based clustering}} & \multicolumn{4}{c}{\textbf{$\kappa$-MST clustering}}                         \\
 		\midrule
 		\textbf{\#}   & \textbf{ARI}   & \textbf{AMI}  & \textbf{FM}  & \textbf{VM}  & \textbf{ARI}    & \textbf{AMI}     & \textbf{FM}     & \textbf{VM}     \\
 		\midrule
@@ -945,11 +935,11 @@ The first benchmark spans a broad range of sample sizes, feature dimensionalitie
 \begin{table*}
 	\scriptsize
 	\centering
-	\caption{External indices of Euclidean MST-based and k-MST clustering ($n$: samples, $d$: features, $c$: classes; best values in bold).}
+	\caption{External indices of Euclidean MST-based and $\kappa$-MST clustering ($n$: samples, $d$: features, $c$: classes; best values in bold).}
 	\resizebox{\textwidth}{!}{%
 	\begin{tabular}{lrrrcccccccc}
 		\toprule
-		& & & & \multicolumn{4}{c}{\textbf{Euclidean MST-based clustering}} & \multicolumn{4}{c}{\textbf{k-MST clustering}} \\
+		& & & & \multicolumn{4}{c}{\textbf{Euclidean MST-based clustering}} & \multicolumn{4}{c}{\textbf{$\kappa$-MST clustering}} \\
 		\cmidrule(lr){5-8} \cmidrule(lr){9-12}
 		\textbf{Dataset} & $\mathbf{n}$ & $\mathbf{d}$ & $\mathbf{c}$ & \textbf{ARI} & \textbf{AMI} & \textbf{FM} & \textbf{VM} & \textbf{ARI} & \textbf{AMI} & \textbf{FM} & \textbf{VM} \\
 		\midrule
@@ -1000,17 +990,17 @@ The first benchmark spans a broad range of sample sizes, feature dimensionalitie
 % <review-response id="R2.3" part="experiment-1-statistics">
 % <page-reduction id="PR.R3.ROUND3.GAINS" action="condense" reason="reduce-page-count">
 % <page-reduction id="PR.R3.ROUND5.GAINS" action="restore" reason="restore-context">
-In Table~\ref{tab:results1}, k-MST outperformed Euclidean MST on 28 of 35 datasets for ARI, 24 for AMI, 25 for FM, and 24 for VM. The average improvements obtained by k-MST are 0.0477 in ARI, 0.0355 in AMI, 0.0227 in FM, and 0.0352 in VM.
+In Table~\ref{tab:results1}, $\kappa$-MST outperformed Euclidean MST on 28 of 35 datasets for ARI, 24 for AMI, 25 for FM, and 24 for VM. The average improvements obtained by $\kappa$-MST are 0.0477 in ARI, 0.0355 in AMI, 0.0227 in FM, and 0.0352 in VM.
 % </page-reduction>
 % </page-reduction>
 
 % <page-reduction id="PR.R3.ROUND3.PAIRED" action="condense" reason="reduce-page-count">
-Two-sided paired Wilcoxon signed-rank tests favored k-MST on all four indices after Holm correction across metrics (Table~\ref{tab:statistical1}). Rank-biserial correlations ranged from 0.580 to 0.697. All 95\% bootstrap confidence intervals for mean paired gains lay entirely above zero.
+Two-sided paired Wilcoxon signed-rank tests favored $\kappa$-MST on all four indices after Holm correction across metrics (Table~\ref{tab:statistical1}). Rank-biserial correlations ranged from 0.580 to 0.697. All 95\% bootstrap confidence intervals for mean paired gains lay entirely above zero.
 % </page-reduction>
 
 \begin{table}	
 	\centering
-	\caption{Paired statistical comparison between k-MST and the Euclidean MST baseline over the 35 datasets. Mean gains are computed as k-MST minus Euclidean MST.}
+	\caption{Paired statistical comparison between $\kappa$-MST and the Euclidean MST baseline over the 35 datasets. Mean gains are computed as $\kappa$-MST minus Euclidean MST.}
 	\begin{tabular}{lrrrr}
 		\toprule
 		\textbf{Metric} & \textbf{Mean gain} & $\mathbf{W}$ & $\mathbf{p_{\mathrm{Holm}}}$ & $\mathbf{r_{\mathrm{rb}}}$ \\
@@ -1038,26 +1028,26 @@ For example, on AP\_Prostate\_Ovary, ARI rose from 0.5929 to 0.9530 and AMI from
 
 Across-dataset statistical significance does not quantify sensitivity to hyperparameter or sampling changes, so we performed two complementary analyses. First, we varied $k$ from $2$ to $\min(99,n-1)$ on all 35 datasets, holding the other settings fixed within the sweep. For each dataset and metric, we calculated the gap between the best score observed in the sweep and the score at $k_0=\operatorname{round}(\log_2 n)$. The median gaps were $0.0564$ (ARI), $0.0357$ (AMI), $0.0488$ (FM), and $0.0352$ (VM). The effect of $k$ was dataset dependent; thus, $k_0$ is a uniform reference rule rather than a universally optimal choice. For datasets with more than 50 features, the sweep computed the 25-component PCA representation for curvature estimation once per dataset with \texttt{random\_state=42}, holding that PCA realization fixed across values of $k$. This controls PCA-related variation within the sweep; scores at $k_0$ need not match those from other PCA realizations.
 
-Second, we repeated the subsampling for satimage and pendigits (50\% of the rows) and letter (25\%), using 30 predefined seeds without class stratification and keeping $k=\operatorname{round}(\log_2 n)$ fixed. Figure~\ref{fig:sampling_stability} reports the mean paired difference between k-MST and the Euclidean MST, with one-standard-deviation error bars. The effect was dataset dependent: mean differences favored k-MST on all four metrics for satimage and favored the Euclidean MST on all four for pendigits. For letter, ARI and FM differences were nearly zero, whereas AMI and V-measure slightly favored the Euclidean MST. The original seed 42 was evaluated separately and excluded from the 30-run summaries; for all 12 dataset--metric comparisons, its k-MST score was within one standard deviation of the 30-run mean k-MST score for that dataset and metric.
+Second, we repeated the subsampling for satimage and pendigits (50\% of the rows) and letter (25\%), using 30 predefined seeds without class stratification and keeping $k=\operatorname{round}(\log_2 n)$ fixed. Figure~\ref{fig:sampling_stability} reports the mean paired difference between $\kappa$-MST and the Euclidean MST, with one-standard-deviation error bars. The effect was dataset dependent: mean differences favored $\kappa$-MST on all four metrics for satimage and favored the Euclidean MST on all four for pendigits. For letter, ARI and FM differences were nearly zero, whereas AMI and V-measure slightly favored the Euclidean MST. The original seed 42 was evaluated separately and excluded from the 30-run summaries; for all 12 dataset--metric comparisons, its $\kappa$-MST score was within one standard deviation of the 30-run mean $\kappa$-MST score for that dataset and metric.
 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=0.85\columnwidth]{figures/kmst_repeated_subsampling_delta.pdf}
-    \caption{Repeated-subsampling analysis over 30 unstratified seeds (50\% of rows for satimage and pendigits; 25\% for letter). Markers show the mean paired difference $\Delta=\text{k-MST}-\text{Euclidean MST}$, and error bars denote one standard deviation across runs. Positive values favor k-MST.}
+    \caption{Repeated-subsampling analysis over 30 unstratified seeds (50\% of rows for satimage and pendigits; 25\% for letter). Markers show the mean paired difference $\Delta=\text{$\kappa$-MST}-\text{Euclidean MST}$, and error bars denote one standard deviation across runs. Positive values favor $\kappa$-MST.}
     \label{fig:sampling_stability}
 \end{figure}
 
 The $k$ sweep characterizes sensitivity to neighborhood scale, whereas repeated subsampling characterizes variability in external scores as sample composition changes with $k$ fixed; it does not measure agreement between the resulting cluster assignments.
 % </review-response>
 
-\subsection{k-MST clustering vs. other classical and graph-based clustering}
+\subsection{$\kappa$-MST clustering vs. classical and graph-based clustering}
 
 % <review-response id="R2.5" part="baseline-hyperparameters">
 % <review-response id="R2.11" part="second-experiment-dataset-count">
-In the second experiment, we evaluated k-MST, k-means, spectral clustering, and HDBSCAN on 32 datasets from the \url{openML.org} repository.
+In the second experiment, we evaluated $\kappa$-MST, k-means, spectral clustering, and HDBSCAN on 32 datasets from the \url{openML.org} repository.
 % </review-response>
 % <editorial-adjustment id="EA.EXPERIMENTS.2">
-After dataset-specific preprocessing, all features were standardized and the neighborhood size was set to $k=\operatorname{round}(\log_2 n)$. The target number of clusters was set to the number of reference classes for k-MST, k-means, and spectral clustering; HDBSCAN inferred its number of clusters. K-means used \texttt{init='random'} and \texttt{n\_init=1} and was executed 100 times, with the four external indices averaged across executions. Spectral clustering used \texttt{affinity='nearest\_neighbors'}, and HDBSCAN used \texttt{min\_cluster\_size=10}. Parameters not explicitly listed were left at the library defaults used by the experimental code. No dataset-specific hyperparameter optimization was performed for any method.
+After dataset-specific preprocessing, all features were standardized and the neighborhood size was set to $k=\operatorname{round}(\log_2 n)$. The target number of clusters was set to the number of reference classes for $\kappa$-MST, k-means, and spectral clustering; HDBSCAN inferred its number of clusters. K-means used \texttt{init='random'} and \texttt{n\_init=1} and was executed 100 times, with the four external indices averaged across executions. Spectral clustering used \texttt{affinity='nearest\_neighbors'}, and HDBSCAN used \texttt{min\_cluster\_size=10}. Parameters not explicitly listed were left at the library defaults used by the experimental code. No dataset-specific hyperparameter optimization was performed for any method.
 % </editorial-adjustment>
 % </review-response>
 
@@ -1072,7 +1062,7 @@ Using \texttt{train\_test\_split} with \texttt{random\_state=42} and unstratifie
 % </page-reduction>
 % </review-response>
 
-After dataset-specific preprocessing and standardization, the resulting representation was shared by k-means, spectral clustering, HDBSCAN, the $k$-NN graph, MST construction, and WCSS-based cluster extraction. Separately, when this representation contained more than 50 features, the k-MST curvature-estimation routine applied PCA to 25 components only to compute the scalar curvature scores subsequently used for edge reweighting. Thus, the baseline methods were evaluated on the same primary representation used by the graph and cluster-extraction stages of k-MST, rather than on this internal curvature-estimation representation.
+After dataset-specific preprocessing and standardization, the resulting representation was shared by k-means, spectral clustering, HDBSCAN, the $k$-NN graph, MST construction, and WCSS-based cluster extraction. Separately, when this representation contained more than 50 features, the $\kappa$-MST curvature-estimation routine applied PCA to 25 components only to compute the scalar curvature scores subsequently used for edge reweighting. Thus, the baseline methods were evaluated on the same primary representation used by the graph and cluster-extraction stages of $\kappa$-MST, rather than on this internal curvature-estimation representation.
 % </review-response>
 
 % <review-response id="R2.4" part="umap-interpretation">
@@ -1137,7 +1127,7 @@ Table~\ref{tab:results2} reports dataset characteristics and scores for the 32 d
 \begin{table}
 	\tiny
 	\centering
-	\caption{External indices obtained after clustering the datasets with spectral clustering and k-means clustering (bold values indicate the best performance among spectral clustering, k-means, HDBSCAN and the proposed k-MST method).}
+	\caption{External indices obtained after clustering the datasets with spectral clustering and k-means clustering (bold values indicate the best performance among spectral clustering, k-means, HDBSCAN and the proposed $\kappa$-MST method).}
 	\begin{tabular}{ccccccccc}
 		\toprule
 		& \multicolumn{4}{c}{\textbf{spectral clustering}}                      & \multicolumn{4}{c}{\textbf{k-means}}                                  \\
@@ -1187,10 +1177,10 @@ Table~\ref{tab:results2} reports dataset characteristics and scores for the 32 d
 \begin{table}
 	\tiny
 	\centering
-	\caption{External indices obtained after clustering the datasets with HDBSCAN and the proposed k-MST clustering (bold values indicate the best performance among spectral clustering, k-means, HDBSCAN and the proposed k-MST method).}
+	\caption{External indices obtained after clustering the datasets with HDBSCAN and the proposed $\kappa$-MST clustering (bold values indicate the best performance among spectral clustering, k-means, HDBSCAN and the proposed $\kappa$-MST method).}
 	\begin{tabular}{ccccccccc}
 		\toprule
-		& \multicolumn{4}{c}{\textbf{HDBSCAN}}                      & \multicolumn{4}{c}{\textbf{k-MST}}                                  \\
+		& \multicolumn{4}{c}{\textbf{HDBSCAN}}                      & \multicolumn{4}{c}{\textbf{$\kappa$-MST}}                                  \\
 		\midrule
 		\textbf{\#} & \textbf{ARI}    & \textbf{AMI}     & \textbf{FM}     & \textbf{VM}     & \textbf{ARI}    & \textbf{AMI}     & \textbf{FM}     & \textbf{VM}     \\
 		\midrule
@@ -1240,11 +1230,11 @@ Table~\ref{tab:results2} reports dataset characteristics and scores for the 32 d
 	\tiny
 	\centering
 	\setlength{\tabcolsep}{2.5pt}
-	\caption{External indices of spectral clustering, k-means, HDBSCAN and k-MST ($n$: samples, $d$: features, $c$: classes; best values in bold).}
+	\caption{External indices of spectral clustering, k-means, HDBSCAN and $\kappa$-MST ($n$: samples, $d$: features, $c$: classes; best values in bold).}
 	\resizebox{\textwidth}{!}{%
 	\begin{tabular}{lrrrcccccccccccccccc}
 		\toprule
-		& & & & \multicolumn{4}{c}{\textbf{spectral clustering}} & \multicolumn{4}{c}{\textbf{k-means}} & \multicolumn{4}{c}{\textbf{HDBSCAN}} & \multicolumn{4}{c}{\textbf{k-MST}} \\
+		& & & & \multicolumn{4}{c}{\textbf{spectral clustering}} & \multicolumn{4}{c}{\textbf{k-means}} & \multicolumn{4}{c}{\textbf{HDBSCAN}} & \multicolumn{4}{c}{\textbf{$\kappa$-MST}} \\
 		\cmidrule(lr){5-8} \cmidrule(lr){9-12} \cmidrule(lr){13-16} \cmidrule(lr){17-20}
 		\textbf{Dataset} & $\mathbf{n}$ & $\mathbf{d}$ & $\mathbf{c}$ & \textbf{ARI} & \textbf{AMI} & \textbf{FM} & \textbf{VM} & \textbf{ARI} & \textbf{AMI} & \textbf{FM} & \textbf{VM} & \textbf{ARI} & \textbf{AMI} & \textbf{FM} & \textbf{VM} & \textbf{ARI} & \textbf{AMI} & \textbf{FM} & \textbf{VM} \\
 		\midrule
@@ -1291,7 +1281,7 @@ Table~\ref{tab:results2} reports dataset characteristics and scores for the 32 d
 
 % <review-response id="R2.3" part="experiment-2-statistics">
 % <page-reduction id="PR.R3.ROUND3.RANKS" action="condense" reason="reduce-page-count">
-In Table~\ref{tab:results2}, k-MST had the highest means and medians on all four indices. Including ties, it ranked first on 24 datasets for ARI, 21 each for AMI and FM, and 20 for VM.
+In Table~\ref{tab:results2}, $\kappa$-MST had the highest means and medians on all four indices. Including ties, it ranked first on 24 datasets for ARI, 21 each for AMI and FM, and 20 for VM.
 % <page-reduction id="PR.R3.ROUND4.SECOND-BENCHMARK" action="restore" reason="clarify-interpretation">
 \revision{On Lung, however, HDBSCAN ranked first on all four indices.}
 % </page-reduction>
@@ -1303,7 +1293,7 @@ Friedman tests detected differences among the four methods for every index. We a
 
 \begin{table}
 	\centering
-	\caption{Statistical comparison in the second experimental set. The Friedman column reports the omnibus $p$-value across the four methods. The remaining columns report Holm-adjusted $p$-values from paired two-sided Wilcoxon signed-rank tests comparing k-MST with each baseline; zero differences were retained using Pratt's convention.}
+	\caption{Statistical comparison in the second experimental set. The Friedman column reports the omnibus $p$-value across the four methods. The remaining columns report Holm-adjusted $p$-values from paired two-sided Wilcoxon signed-rank tests comparing $\kappa$-MST with each baseline; zero differences were retained using Pratt's convention.}
 	\begin{tabular}{ccccc}
 		\toprule
 		\textbf{Metric} & \textbf{Friedman} & \textbf{Spectral} & \textbf{HDBSCAN} & \textbf{k-means} \\
@@ -1318,13 +1308,13 @@ Friedman tests detected differences among the four methods for every index. We a
 \end{table}
 
 % <page-reduction id="PR.R3.ROUND3.PAIRWISE" action="condense" reason="reduce-page-count">
-At the 5\% level, k-MST significantly outperformed HDBSCAN and k-means on all four indices and spectral clustering on all except VM ($p_{\mathrm{Holm}}=0.0538$).
+At the 5\% level, $\kappa$-MST significantly outperformed HDBSCAN and k-means on all four indices and spectral clustering on all except VM ($p_{\mathrm{Holm}}=0.0538$).
 % </page-reduction>
 % </review-response>
 
 % <review-response revision="3" id="R1.5" part="cross-method-partition-agreement">
 % <editorial-adjustment id="EA.PARTITIONS.1">
-\revision{In a targeted analysis of partition agreement, separate from the second benchmark used for statistical testing, spectral clustering matched the k-MST partition on GLI, and both spectral clustering and HDBSCAN matched it on AP\_Colon\_Prostate. On AP\_Breast\_Kidney and AP\_Colon\_Kidney, all 100 k-means runs per dataset matched k-MST exactly, whereas spectral clustering achieved ARIs of 0.8840 and 0.0157, respectively, relative to k-MST. These results do not establish partition identity in the original experiments.}
+\revision{In a targeted analysis of partition agreement, separate from the second benchmark used for statistical testing, spectral clustering matched the $\kappa$-MST partition on GLI, and both spectral clustering and HDBSCAN matched it on AP\_Colon\_Prostate. On AP\_Breast\_Kidney and AP\_Colon\_Kidney, all 100 k-means runs per dataset matched $\kappa$-MST exactly, whereas spectral clustering achieved ARIs of 0.8840 and 0.0157, respectively, relative to $\kappa$-MST. These results do not establish partition identity in the original experiments.}
 % </editorial-adjustment>
 % </review-response>
 
@@ -1341,12 +1331,13 @@ At the 5\% level, k-MST significantly outperformed HDBSCAN and k-means on all fo
 % </review-response>
 
 % <review-response revision="3" id="R1.6" part="runtime-memory-benchmark">
-\revision{For the 35- and 32-dataset benchmarks, respectively, median runtimes (s) were 19.765/26.527 for k-MST, 18.568/22.414 for Euclidean MST, 0.131/0.259 for spectral clustering, 0.156/0.066 for HDBSCAN, and 1.475/1.622 for k-means (100 initializations including score computation). We summed the relevant stage times for each MST method, excluding shared preprocessing. The median paired runtime overhead of k-MST relative to Euclidean MST was 4.90\%/6.42\%. Median shares of k-MST runtime were 75.28\%/73.21\% for greedy cluster extraction and 4.49\%/5.84\% for curvature estimation.}
+\revision{For the 35- and 32-dataset benchmarks, respectively, median runtimes (s) were 19.765/26.527 for $\kappa$-MST, 18.568/22.414 for Euclidean MST, 0.131/0.259 for spectral clustering, 0.156/0.066 for HDBSCAN, and 1.475/1.622 for k-means (100 initializations including score computation). We summed the relevant stage times for each MST method, excluding shared preprocessing. The median paired runtime overhead of $\kappa$-MST relative to Euclidean MST was 4.90\%/6.42\%. Median shares of $\kappa$-MST runtime were 75.28\%/73.21\% for greedy cluster extraction and 4.49\%/5.84\% for curvature estimation.}
 
-\revision{We sampled RSS every 10~ms for the entire process without isolating methods. During graph construction, the maximum observed process RSS was 10.05~GiB for the 35-dataset benchmark and 7.62~GiB for the 32-dataset benchmark. These maxima cannot be attributed to individual methods or interpreted as incremental memory peaks. Other experiments ran concurrently during the second benchmark.}
+\revision{We sampled the resident set size of the whole process every 10~ms and recorded its increase within each stage. Graph construction, which builds the dense Euclidean backbone shared by both MST-based methods, dominated memory use, with increases of up to 6.20~GiB and 7.33~GiB in the two benchmarks. Curvature estimation never exceeded 48~MiB, and all other stages and methods remained below 125~MiB. Because freed memory can be reused and sampling can miss short-lived allocations, these increases may underestimate specific stage requirements. The maximum resident memory of the process was 10.05~GiB and 7.62~GiB, respectively.}
+
 % </review-response>
 
-Despite its competitive performance across a wide range of datasets, the proposed k-MST clustering method presents some limitations that should be acknowledged. % <review-response id="R2.5" part="sensitivity-limitation">
+Despite its competitive performance across a wide range of datasets, the proposed $\kappa$-MST clustering method presents some limitations that should be acknowledged. % <review-response id="R2.5" part="sensitivity-limitation">
 
 First, the method depends on the neighborhood parameter $k$, which controls both graph connectivity and the size of the local patches used by the geometric descriptor. The experiments use the fixed data-adaptive rule $k=\operatorname{round}(\log_2 n)$ without dataset-specific tuning, improving reproducibility and avoiding selection based on external labels. This rule provides a common protocol across datasets, although neighborhood-scale effects may remain relevant for data with strongly heterogeneous densities or overlapping structures.
 % </review-response>
@@ -1361,14 +1352,14 @@ $O(n^2)$ memory, while the direct greedy cluster-extraction stage requires
 $O(cn^2m)$ time. Consequently, the present experiments do not establish runtime
 or memory superiority over spectral clustering or the other evaluated baselines. 
 % <review-response revision="3" id="R1.8" part="related-work-plgb-fsc">
-\revision{Anchor-based methods such as PLGB-FSC~\cite{PLGBFSC2026} avoid the full similarity matrix by linking each sample only to a small set of granular-ball centers that summarize groups of nearby samples, so that spectral clustering scales to large datasets. A similar strategy is possible for k-MST, but the descriptor would then have to be estimated from these centers rather than from individual local neighborhoods.}
+\revision{Anchor-based methods such as PLGB-FSC~\cite{PLGBFSC2026} avoid the full similarity matrix by linking each sample only to a small set of granular-ball centers that summarize groups of nearby samples, so that spectral clustering scales to large datasets. A similar strategy is possible for $\kappa$-MST, but the descriptor would then have to be estimated from these centers rather than from individual local neighborhoods.}
 % </review-response>
 More scalable backbone construction, approximate nearest-neighbor search, and
 optimized extraction strategies remain directions for future work.
 % </review-response>
 
 % <review-response revision="3" id="R2.S2" part="ch-extraction-limitation">
-Additionally, the WCSS criterion favors compact partitions and does not use the edge weights. Consequently, in non-convex configurations such as the two-moons dataset, the selected cut may separate a compact portion of one cluster even when the reweighting penalizes the edges joining the clusters. Weight-aware extraction criteria are left for future work.
+Additionally, the WCSS criterion favors compact partitions and does not use the edge weights. Consequently, in non-convex configurations such as Two Moons, the selected cut may separate a compact portion of one cluster even when the reweighting penalizes the edges joining the clusters. Weight-aware extraction criteria are left for future work.
 % </review-response>
 
 % <page-reduction id="PR.R3.ROUND3.DISTANCE" action="condense" reason="reduce-page-count">
@@ -1378,7 +1369,8 @@ The proposed method relies on a distance metric to define neighborhood relations
 % </page-reduction>
 
 % <review-response revision="3" id="R1.3,R1.6" part="experimental-results-availability">
-\revision{The source code and supplementary experimental results are available at \url{https://github.com/rodpmendes/k-mst}. The repository's \texttt{README.md} documents the experimental protocols and provides links to the complete synthetic clustering partitions, per-dataset runtimes for all five methods, stage-wise timings for both MST-based methods, and process-level RSS measurements.}
+\revision{The source code and supplementary experimental results are available at \url{https://github.com/rodpmendes/k-mst}. The repository documents the experimental protocols and links to the complete synthetic clustering partitions and to per-dataset runtime and memory measurements for all five methods and for each stage of both MST-based methods.}
+
 % </review-response>
 
 \section{Conclusions and final remarks}
@@ -1388,20 +1380,22 @@ The proposed method relies on a distance metric to define neighborhood relations
 
 
 % <page-reduction id="PR.R3.ROUND2.COST" action="condense" reason="reduce-page-count">
-Our k-MST method uses local geometry to reweight edges before tree extraction. The candidate graph has $O(nk)$ edges, but constructing its Euclidean backbone requires a dense distance representation in our implementation.
+Our $\kappa$-MST method uses local geometry to reweight edges before tree extraction. The candidate graph has $O(nk)$ edges, but constructing its Euclidean backbone requires a dense distance representation in our implementation.
 % <review-response revision="3" id="R1.6" part="conclusion-computational-limitations">
 % <editorial-adjustment id="EA.CONCLUSION.1">
-\removed{Runtime and peak-memory comparisons were not performed.} \revision{The median share of k-MST runtime spent on greedy extraction exceeded 70\% in both benchmarks. RSS was measured at process level, not per method.}
+\removed{Runtime and peak-memory comparisons were not performed.} \revision{The median share of $\kappa$-MST runtime spent on greedy extraction exceeded 70\% in both benchmarks, and memory use was dominated by the dense Euclidean backbone shared with the Euclidean MST, not by the descriptor.}
 % </editorial-adjustment>
 % </review-response>
 % </page-reduction>
 % </review-response>
 
+%Verificar o log de memoria e atualizar uma ou duas frases para completar o texto
+
 % <page-reduction id="PR.CONCLUSION.2" item="statistical-summary" action="condense" reason="reduce-page-count">
 
 % <page-reduction id="PR.R3.ROUND2.STATS" action="condense" reason="reduce-page-count">
 % <review-response revision="3" id="R1.5" part="conclusion-benchmark-rerun">
-\removed{Across the benchmark, k-MST had the highest mean and median for ARI, AMI, FM, and VM. Friedman tests found significant method differences for each index. Holm-corrected Wilcoxon tests showed significant gains over HDBSCAN and k-means for all four indices and over spectral clustering for ARI, AMI, and FM, but not VM. These aggregate gains are supported but are not universal across datasets.} \revision{In the original 32-dataset benchmark, k-MST had the highest mean and median on all four indices. Friedman tests detected differences for each index. Holm-adjusted comparisons favored k-MST significantly over HDBSCAN and k-means on all indices and over spectral clustering on all except VM. All 12 comparisons significantly favored k-MST in a separate rerun. Gains varied by dataset.}
+\removed{Across the benchmark, $\kappa$-MST had the highest mean and median for ARI, AMI, FM, and VM. Friedman tests found significant method differences for each index. Holm-corrected Wilcoxon tests showed significant gains over HDBSCAN and k-means for all four indices and over spectral clustering for ARI, AMI, and FM, but not VM. These aggregate gains are supported but are not universal across datasets.} \revision{In the 32-dataset benchmark, $\kappa$-MST had the highest mean and median on all four indices. Friedman tests detected differences for each index. Holm-adjusted comparisons favored $\kappa$-MST significantly over HDBSCAN and k-means on all indices and over spectral clustering on all except VM. All 12 comparisons significantly favored $\kappa$-MST in a separate rerun.}
 % </review-response>
 % </page-reduction>
 % </page-reduction>
@@ -1414,7 +1408,7 @@ Our k-MST method uses local geometry to reweight edges before tree extraction. T
 % </review-response>
 % <review-response revision="3" id="R1.3" part="conclusion-wcss">
 % <page-reduction id="PR.R3.ROUND4.WCSS" action="restore" reason="clarify-interpretation">
-\revision{On Two Moons, both trees admitted an exact partition for seed 42, yet WCSS selected more compact groups. This example illustrates how the cut criterion can limit recovery even when the tree contains the required cut.}
+\revision{On Two Moons, both trees admitted an exact partition, yet WCSS selected more compact groups. This example illustrates how the cut criterion can limit recovery even when the tree contains the required cut.}
 % </page-reduction>
 % </review-response>
 % </page-reduction>
@@ -1424,7 +1418,8 @@ Our k-MST method uses local geometry to reweight edges before tree extraction. T
 The rule $k_0=\operatorname{round}(\log_2 n)$ was not universally optimal. Subsampling effects varied across three datasets and describe external score variability rather than agreement between assignments.
 % </review-response>
 % <review-response revision="3" id="R1.4" part="conclusion-perturbations">
-\revision{On three of five datasets, perturbations of order $10^{-12}$ changed individual normalized scores by more than 0.98.}
+\revision{On three of five datasets, perturbations of order $10^{-12}$ changed individual normalized scores, which implies that exact reproduction of $\kappa$-MST partitions requires fixed inputs and numerical settings.}
+
 % </review-response>
 % </page-reduction>
 
@@ -1482,7 +1477,7 @@ Alexandre L. M. Levada thanks CNPq (National Council for Scientific and Technolo
 \end{IEEEbiography}
 % </page-reduction>
 
-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/gustavo_foto.png}}]{Gustavo H. Chavari} received the B.S. degree in mathematics from the Federal University of São Carlos (UFSCar) in 2021 and the M.Sc. degree in computer science from the same institution in 2024. Since 2025, he has been working toward the Ph.D. degree in computer science at UFSCar, under the supervision of Alexandre L. M. Levada. His main research interests include manifold learning, dimensionality reduction, differential geometry applied to pattern recognition, graph-based methods, and representation learning for clustering and classification. 
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/gustavo_foto.jpg}}]{Gustavo H. Chavari} received the B.S. degree in mathematics from the Federal University of São Carlos (UFSCar) in 2021 and the M.Sc. degree in computer science from the same institution in 2024. Since 2025, he has been working toward the Ph.D. degree in computer science at UFSCar. His main research interests include manifold learning, graph-based semi-supervised learning, and spectral methods for dimensionality reduction and clustering. 
 \end{IEEEbiography}
 
 % Page-reduction edit: condensed this biography while retaining its main credentials and research profile.

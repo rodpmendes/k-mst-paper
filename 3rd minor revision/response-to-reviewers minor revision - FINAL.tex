@@ -106,6 +106,8 @@ We sincerely thank the Associate Editor and the reviewers for their careful eval
 
 In this revision, we have expanded the experimental evaluation, clarified the role and limitations of the proposed descriptor, investigated numerical reproducibility, and revised the computational complexity analysis. We have also addressed the remaining presentation and bibliographic issues.
 
+We have also renamed the method from k-MST to $\kappa$-MST. In combinatorial optimization, the name k-MST denotes the problem of finding a minimum-cost tree spanning exactly $k$ vertices, and in our manuscript $k$ also denotes the neighborhood size. The prefix $\kappa$, a conventional symbol for curvature, reflects the curvature-inspired score on which the method is built, which makes the name more descriptive and avoids both ambiguities. The method and its notation are otherwise unchanged. 
+
 The following sections provide our point-by-point responses and identify the corresponding modifications in the revised manuscript. Additions are highlighted in blue, while removed or replaced text is indicated in red with strikethrough.
 
 \vspace{0.5cm}
@@ -142,7 +144,7 @@ The role of curvature in clustering needs clarification. Edge weights affect onl
 We thank the reviewer. Section~III-A now explains how reweighting changes the partitions available to WCSS. Across 35 datasets, the original descriptor changed the Euclidean MST edge set in all 35 cases and the selected cut set in 29. The median percentages of Euclidean MST edges and selected cuts replaced were 4.55\% and 71.43\%, respectively.
 
 % <editorial-adjustment id="EA.REPLY.R1.2">
-In this separate ablation, mean ARI was 0.4136 with the original descriptor, 0.3707 with constant scores (0.5), 0.3794 with permuted scores, and 0.3707 with uniform random scores. We averaged each randomized control over 20 seeds per dataset. All 12 comparisons favored the original descriptor across ARI, AMI, FM, and VM (paired two-sided Wilcoxon tests, Holm-adjusted $p<0.01$). The permutation control preserves the score distribution, so the results support a contribution from how scores are assigned to samples.
+In a separate ablation, mean ARI was 0.4136 with the original descriptor, 0.3707 with constant scores (0.5), 0.3794 with permuted scores, and 0.3707 with uniform random scores. We averaged each randomized control over 20 seeds per dataset. All 12 comparisons favored the original descriptor across ARI, AMI, FM, and VM (paired two-sided Wilcoxon tests, Holm-adjusted $p<0.01$). The permutation control preserves the score distribution, so the results support a contribution from how scores are assigned to samples. Because this ablation was run separately, its mean ARI for $\kappa$-MST (0.4136) differs slightly from Table~I (0.4184).
 % </editorial-adjustment>
 % </review-response>
 \end{reply}
@@ -153,7 +155,7 @@ The result on synthetic data is missing. Figs.~1 and 2 show only normalized scor
 
 \begin{reply}
 % <review-response revision="3" id="R1.3" part="synthetic-clustering-reply">
-We thank the reviewer for this observation. Section~III now reports mean ARI, AMI, FM, and VM for Euclidean MST and k-MST over 21 realizations of each of the four synthetic datasets. The final paragraph of Section~III explicitly directs readers to the repository's \texttt{README.md}, which provides access to the complete clustering partitions for all four synthetic datasets. On Two Moons, neither method recovered the true classes exactly using WCSS in any realization. For seed 42, both trees contained a cut that recovered the classes perfectly, illustrating the limitation of the WCSS extraction criterion. We used the true labels to identify the best-ARI cut solely for this diagnostic analysis and left the original algorithm unchanged.
+We thank the reviewer for this observation. Section~III now reports mean ARI, AMI, FM, and VM for Euclidean MST and $\kappa$-MST over 21 realizations of each of the four synthetic datasets. The final paragraph of Section~III explicitly directs readers to the repository's \texttt{README.md}, which provides access to the complete clustering partitions for all four synthetic datasets. On Two Moons, neither method recovered the true classes exactly using WCSS in any realization. For seed 42, both trees contained a cut that recovered the classes perfectly, illustrating the limitation of the WCSS extraction criterion. We used the true labels to identify the best-ARI cut solely for this diagnostic analysis and left the original algorithm unchanged.
 % </review-response>
 \end{reply}
 
@@ -163,10 +165,10 @@ Several indices in Table~I are identical or nearly identical under the two dista
 
 \begin{reply}
 % <review-response revision="3" id="R1.4" part="reply">
-We thank the reviewer. Section~III-A now distinguishes tree and partition agreement. In the ablation, all 35 MST edge sets changed, but AP\_Colon\_Prostate retained the same partition despite 7 of 354 edges changing (1.98\%). On led7, 18 of 3,199 MST edges and 2 of 9 cuts changed. The partitions were nearly identical (ARI between partitions: 0.9979). These comparisons refer to the new run.
+We thank the reviewer. Section~III-A now distinguishes tree and partition agreement. In the ablation, all 35 MST edge sets changed, but AP\_Colon\_Prostate retained the same partition despite 7 of 354 edges changing (1.98\%). On led7, 18 of 3,199 MST edges and 2 of 9 cuts changed. The partitions were nearly identical (ARI between partitions: 0.9979). These comparisons come from the ablation run.
 
 % <editorial-adjustment id="EA.REPLY.R1.4">
-Nonconstant normalized scores span $[0,1]$. In the descriptor analysis, the median fraction below 0.01 or above 0.99 was 97.03\%, and 99.94\% of led7 scores exceeded 0.99. In a separate sensitivity analysis on AP\_Colon\_Prostate, all 22 trees (Euclidean MST, unperturbed k-MST, and 20 perturbed k-MSTs) shared the same selected cut edge. The 20 perturbed runs split evenly between class-label ARIs of 0.9103 and 0.9227.
+Nonconstant normalized scores span $[0,1]$. In the descriptor analysis, the median fraction below 0.01 or above 0.99 was 97.03\%, and 99.94\% of led7 scores exceeded 0.99. In a separate sensitivity analysis on AP\_Colon\_Prostate, all 22 trees (Euclidean MST, unperturbed $\kappa$-MST, and 20 perturbed $\kappa$-MSTs) shared the same selected cut edge. The 20 perturbed runs split evenly between class-label ARIs of 0.9103 and 0.9227.
 % </editorial-adjustment>
 % </review-response>
 \end{reply}
@@ -178,7 +180,7 @@ Many values in Table~III are identical across algorithms. For GLI, spectral clus
 \begin{reply}
 We thank the reviewer. Section~III-B reports 28, 31, and 30 nonzero differences per index against spectral clustering, HDBSCAN, and k-means, respectively, using the published Table~III values. Pratt's and conventional Wilcoxon procedures preserved the original conclusions. In a new run, the counts were 29, 31, and 30 (tolerance $10^{-14}$), with all 12 comparisons significant under both conventions (Holm-adjusted $p\leq0.00172$). We report UMAP-stratified results separately.
 
-In the new targeted run, spectral clustering matched k-MST exactly on GLI and AP\_Colon\_Prostate, as did HDBSCAN on AP\_Colon\_Prostate. On AP\_Breast\_Kidney and AP\_Colon\_Kidney, all 100 k-means runs per dataset matched k-MST exactly. Spectral clustering yielded between-partition ARIs of 0.8840 and 0.0157 against k-MST, respectively. These findings do not establish partition identity in the original experiments.
+In the new targeted run, spectral clustering matched $\kappa$-MST exactly on GLI and AP\_Colon\_Prostate, as did HDBSCAN on AP\_Colon\_Prostate. On AP\_Breast\_Kidney and AP\_Colon\_Kidney, all 100 k-means runs per dataset matched $\kappa$-MST exactly. Spectral clustering yielded between-partition ARIs of 0.8840 and 0.0157 against $\kappa$-MST, respectively. These findings do not establish partition identity in the original experiments.
 \end{reply}
 
 \begin{point}
@@ -187,7 +189,7 @@ The cost of greedy edge removal needs empirical data. This stage costs $O(cn^2m)
 
 \begin{reply}
 % <review-response revision="3" id="R1.6" part="runtime-memory-reply">
-We thank the reviewer for this suggestion. Section~II corrects the complexity analysis. Section~III reports runtimes for all five methods on both benchmarks (35 and 32 datasets) and shows that greedy extraction accounted for a median of 75.28\% and 73.21\% of k-MST runtime, respectively. We summed the relevant MST stage times after excluding shared preprocessing. We sampled RSS every 10~ms for the entire process without isolating methods. These observations cannot establish method-specific or incremental memory peaks. Other experiments ran concurrently during the second benchmark. The final paragraph of Section~III explicitly directs readers to the repository's \texttt{README.md}, which provides access to per-dataset runtimes for all five methods, stage-wise timings for both MST-based methods, and process-level RSS measurements. Section~III also explicitly acknowledges the limitations of process-level memory measurements.
+We thank the reviewer for this suggestion. Section~II now gives the corrected complexity analysis. Section~III reports median runtimes of all five methods on both benchmarks (35 and 32 datasets). Greedy cluster extraction accounted for a median of 75.28\% and 73.21\% of $\kappa$-MST runtime, respectively, and curvature estimation for 4.49\% and 5.84\%. We summed the relevant MST stage times after excluding shared preprocessing. We sampled the resident set size of the whole process every 10~ms and report its increase within each stage. Graph construction, which builds the dense Euclidean backbone shared by both MST-based methods, dominated memory use (up to 6.20 and 7.33~GiB), whereas curvature estimation never exceeded 48~MiB and all other stages and methods remained below 125~MiB. Section~III notes that these process-level measurements may underestimate stage-specific requirements. Owing to space constraints, per-dataset runtime and memory measurements for all five methods, and for curvature estimation, MST construction, and cluster extraction in both MST-based methods, are provided in the public repository cited in the final paragraph of Section~III.
 % </review-response>
 \end{reply}
 
@@ -204,7 +206,7 @@ The authors are encouraged to include the recent work about nonlinear data clust
 \end{point}
 
 \begin{reply}
-We thank the reviewer for this suggestion. The recommended work has been incorporated into the discussion of computational limitations at the end of Section~III, highlighting its relevance to potential scalability improvements of k-MST.
+We thank the reviewer for this suggestion. The recommended work has been incorporated into the discussion of computational limitations at the end of Section~III, highlighting its relevance to potential scalability improvements of $\kappa$-MST.
 \end{reply}
 
 \reviewersection
@@ -228,11 +230,13 @@ We thank the reviewer for the constructive feedback throughout the review proces
 
 \item Examined partition agreement across clustering methods, the treatment of ties in statistical tests, and UMAP-stratified comparisons.
 
-\item Corrected the computational complexity analysis and incorporated empirical runtime comparisons and process-level RSS measurements.
+\item Corrected the computational complexity analysis and incorporated empirical runtime comparisons and stage-level memory measurements.
 
 \item Restored Equation~(7) and incorporated the recommended related work into the discussion of computational scalability.
 
 \item Updated the public repository with the additional experimental implementations, archived results, and comprehensive documentation to facilitate reproducibility.
+
+\item Renamed the method $\kappa$-MST to avoid confusion with the k-MST problem in combinatorial optimization and with the neighborhood size $k$.
 \end{enumerate}
 
 \end{document}
